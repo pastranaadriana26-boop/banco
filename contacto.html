@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Jenifer Adriana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #ff6b6b;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --success: #00c9a7;
+            --header-height: 90px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a4c, #121926);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header (IGUAL AL ADNA BANK) */
+        header {
+            background: rgba(18, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: var(--header-height);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(18, 25, 38, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(360deg);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Menú de navegación (IGUAL AL ADNA BANK) */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Submenús (IGUAL AL ADNA BANK) */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+
+        .submenu a {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: var(--header-height);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .contact-hero-content {
+            max-width: 800px;
+            z-index: 2;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .contact-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, #ffffff, #a3b1ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .contact-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Tarjeta de contacto holográfica */
+        .holographic-card {
+            perspective: 1000px;
+            max-width: 500px;
+            margin: 0 auto 80px;
+            position: relative;
+        }
+
+        .holographic-inner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+        }
+
+        .holographic-inner:hover {
+            transform: rotateY(20deg) rotateX(10deg);
+        }
+
+        .holographic-front, .holographic-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .holographic-front {
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.7), rgba(0, 168, 232, 0.7));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+        }
+
+        .holographic-front::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0)
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+
+        .contact-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-title {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info i {
+            font-size: 1.2rem;
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        /* Sección de Habilidades Técnicas */
+        .skills-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary);
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover::before {
+            height: 10px;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover .skill-icon {
+            transform: scale(1.2);
+        }
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .skill-level {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .skill-level-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        /* Formulario de contacto */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.6);
+        }
+
+        /* Redes sociales interactivas */
+        .social-media {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-item:hover {
+            transform: translateY(-10px);
+            background: rgba(0, 86, 179, 0.2);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-item i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .social-item:hover i {
+            transform: scale(1.2);
+        }
+
+        .social-item span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Sección de información personal */
+        .about-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .about-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .highlight-box {
+            background: rgba(0, 168, 232, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Footer (IGUAL AL ADNA BANK) */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            transition: all 0.5s ease;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .footer-column:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .footer-column:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .footer-column:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+
+        .footer-column:hover {
+            transform: translateY(-10px);
+            animation: none;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background: rgba(18, 25, 38, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 100px 40px 40px;
+                transition: right 0.3s ease;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu > li {
+                margin: 0 0 20px 0;
+                width: 100%;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .holographic-card {
+                max-width: 100%;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form, .social-media {
+                padding: 30px 20px;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (IGUAL AL ADNA BANK) -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="C:\Users\Jenifer\Pictures\logoadna.jpg" alt="Logo ADNA" class="logo-img">
+                <a href="index.html" class="logo-text">ADNA</a>
+            </div>
+            <!-- Menú de navegación (IGUAL AL ADNA BANK) -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <!-- Servicios con submenú -->
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                        <li><a href="pago-servicios.html">Pago de Servicios</a></li>
+                    </ul>
+                </li>
+                <!-- Sucursales -->
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <!-- Menú modificado - versión simplificada -->
+<li>
+    <a href="cuenta-nueva.html">Crear Cuenta</a>
+</li>
+                </li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <h1>Contáctame</h1>
+                <p>Desarrolladora Web en formación | Especialista en soluciones tecnológicas innovadoras</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarjeta holográfica -->
+    <div class="container">
+        <div class="holographic-card">
+            <div class="holographic-inner">
+                <div class="holographic-front">
+                    <h2 class="contact-name">JENIFER ADRIANA PADILLA PASTRANA</h2>
+                    <p class="contact-title">Estudiante de Bachillerato Técnico Profesional en Informática</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+504 8760-9277</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>pastranaadriana26@gmail.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Instituto Polivalente San Francisco de la Paz</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de información personal -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2 class="about-title">Sobre Mí</h2>
+                    <p class="about-text">Soy Jenifer Adriana Padilla Pastrana, estudiante del Bachillerato Técnico Profesional en Informática, graduandose en el Instituto Polivalente San Francisco de la Paz. Apasionada por la tecnología y el desarrollo web, con un enfoque en crear soluciones innovadoras que impacten positivamente en la sociedad.</p>
+                    
+                    <div class="highlight-box">
+                        <p>"La tecnología es solo una herramienta. En términos de llevar a la gente a trabajar juntos y motivarlos, el profesor es el más importante." - Bill Gates</p>
+                    </div>
+                    
+                    <p class="about-text">Actualmente me especializo en desarrollo con HTML, CSS y JavaScript, además de tener conocimientos en bases de datos y redes. Mi objetivo es continuar creciendo profesionalmente y contribuir al desarrollo tecnológico de mi comunidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Habilidades Técnicas -->
+    <section class="skills-section">
+        <div class="container">
+            <div class="skills-container">
+                <h2 class="section-title">Habilidades Técnicas de mi Carrera</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                        <div class="skill-name">HTML5</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                        <div class="skill-name">CSS3</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fab fa-js"></i></div>
+                        <div class="skill-name">JavaScript</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fas fa-database"></i></div>
+                        <div class="skill-name">Bases de Datos</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fas fa-code"></i></div>
+                        <div class="skill-name">Programación</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
+                        <div class="skill-name">Redes</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="skill-name">Diseño Responsivo</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                        <div class="skill-name">Control de Versiones</div>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de contacto -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Formulario de contacto -->
+                <div class="contact-form">
+                    <h2 class="form-title">Envíame un mensaje</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <select id="subject" name="subject">
+                                <option value="trabajo">Oferta de trabajo</option>
+                                <option value="proyecto">Colaboración en proyecto</option>
+                                <option value="consulta">Consulta técnica</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+
+                <!-- Redes sociales -->
+                <div class="social-media">
+                    <h2 class="form-title">Mis Redes Profesionales</h2>
+                    <p>Conéctate conmigo a través de mis redes para colaboraciones y oportunidades profesionales.</p>
+                    
+                    <div class="social-grid">
+                        <div class="social-item" onclick="window.open('https://wa.me/50487609277', '_blank')">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </div>
+                        <div class="social-item" onclick="window.open('https://facebook.com', '_blank')">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </div>
+                        <div class="social-item" onclick="window.open('https://instagram.com', '_blank')">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </div>
+                        <div class="social-item" onclick="window.open('https://linkedin.com', '_blank')">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span>LinkedIn</span>
+                        </div>
+                        <div class="social-item" onclick="window.open('https://github.com', '_blank')">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="social-item" onclick="window.open('mailto:pastranaadriana26@gmail.com')">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; text-align: center;">
+                        <div class="contact-info">
+                            <i class="fas fa-map-marker-alt" style="color: var(--accent);"></i>
+                            <span>San Francisco de la Paz, Olancho, Honduras</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (IGUAL AL ADNA BANK) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>ADNA Bank</h3>
+                    <p>Innovación financiera diseñada especialmente para ti. Tu éxito es nuestro compromiso.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="servicios/ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="servicios/prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="servicios/tarjeta-credito.html">Tarjetas de Crédito</a></li>
+                        <li><a href="servicios/inversiones.html">Inversiones</a></li>
+                        <li><a href="servicios/seguros.html">Seguros</a></li>
+                        <li><a href="servicios/banca-linea.html">Banca en Línea</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Soporte en Línea</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Descargar Apps</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 504-8760-9277</li>
+                        <li><i class="fas fa-envelope"></i> contacto@adnabank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. San Francisco de la Paz 1234</li>
+                        <li><i class="fas fa-clock"></i> Lunes a Viernes 8am - 6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ADNA Bank. Todos los derechos reservados. Diseñado con pasión para Adriana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efecto de scroll en el header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Formulario de contacto
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Obtener los valores del formulario
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            
+            // Redirigir a WhatsApp con el mensaje
+            const whatsappUrl = `https://wa.me/50487609277?text=Hola%20Jenifer,%20soy%20${encodeURIComponent(name)}.%20${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Resetear el formulario
+            contactForm.reset();
+        });
+
+        // Efecto de movimiento en la tarjeta holográfica
+        const holographicCard = document.querySelector('.holographic-inner');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            holographicCard.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Resetear posición cuando el mouse sale
+        holographicCard.addEventListener('mouseleave', () => {
+            holographicCard.style.transform = 'rotateY(0) rotateX(0)';
+        });
+
+        // Animación de barras de habilidades
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillBars = document.querySelectorAll('.skill-level-bar');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Crédito ADNA - Beneficios Exclusivos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #ff6b6b;
+            --gold: #FFD700;
+            --platinum: #E5E4E2;
+            --black: #121212;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #00c9a7;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a4c, #121926);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: rgba(18, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(18, 25, 38, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(360deg);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Menú de navegación */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+
+        .submenu a {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Buscador */
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: white;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            width: 300px;
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero-credit {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f1a30, #121926);
+        }
+
+        .hero-credit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(0, 86, 179, 0.2) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+            padding: 20px;
+        }
+
+        .hero-credit h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.1;
+            background: linear-gradient(45deg, var(--light), #a3b1ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero-credit p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.6);
+        }
+
+        .btn-accent {
+            background: linear-gradient(45deg, var(--accent), #ff8e8e);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+        }
+
+        .btn-platinum {
+            background: linear-gradient(45deg, #999, #E5E4E2);
+        }
+
+        .btn-black {
+            background: linear-gradient(45deg, #333, #121212);
+        }
+
+        /* Selector de tarjetas */
+        .card-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .card-option {
+            width: 120px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-option:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-option.selected {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 168, 232, 0.6);
+        }
+
+        .card-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 25px;
+            height: 25px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .card-option img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card-type-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Tarjeta 3D */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .credit-card {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .credit-card:hover {
+            transform: rotateY(15deg) rotateX(10deg);
+        }
+
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #121926, #1a2a4c);
+            border-radius: 20px;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-flipped:hover {
+            transform: rotateY(195deg) rotateX(10deg);
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffd700, #ffcc00);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-chip i {
+            color: rgba(0, 0, 0, 0.5);
+            font-size: 1.5rem;
+        }
+
+        .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-number span {
+            display: inline-block;
+            width: 22%;
+            text-align: center;
+        }
+
+        .card-holder {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .card-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .card-expiry {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .card-logo {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .card-contactless {
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-magnetic-strip {
+            height: 40px;
+            background: linear-gradient(180deg, #121212, #333, #121212);
+            margin: 20px -20px;
+            position: relative;
+        }
+
+        .card-cvv {
+            background: white;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            align-self: flex-end;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-hologram {
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            border-radius: 5px;
+            position: absolute;
+            right: 20px;
+            bottom: 50px;
+            opacity: 0.8;
+        }
+
+        .card-signature {
+            height: 30px;
+            background: repeating-linear-gradient(45deg, white, white 5px, #f0f0f0 5px, #f0f0f0 10px);
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .card-signature::after {
+            content: 'SOLO FIRMA AUTORIZADA';
+            position: absolute;
+            right: 5px;
+            bottom: -15px;
+            font-size: 0.6rem;
+            color: white;
+        }
+
+        .card-back-text {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        /* Tipos de tarjetas */
+        .card-types {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .types-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .type-card.gold::before {
+            background: linear-gradient(90deg, #D4AF37, #FFD700);
+        }
+
+        .type-card.platinum::before {
+            background: linear-gradient(90deg, #999, #E5E4E2);
+        }
+
+        .type-card.black::before {
+            background: linear-gradient(90deg, #333, #121212);
+        }
+
+        .type-card:hover::before {
+            height: 10px;
+        }
+
+        .type-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .type-card.gold h3 {
+            color: var(--gold);
+        }
+
+        .type-card.platinum h3 {
+            color: var(--platinum);
+        }
+
+        .type-card.black h3 {
+            color: var(--black);
+        }
+
+        .type-card .annual-fee {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .type-card .credit-limit {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--success);
+        }
+
+        .type-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .type-card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .type-card ul li::before {
+            content: '✓';
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Calculadora de beneficios */
+        .calculator-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .calculator-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .calculator-results {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.2);
+        }
+
+        .form-group .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .form-group .range-value {
+            min-width: 50px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .calculator-result {
+            margin-bottom: 20px;
+        }
+
+        .calculator-result h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .calculator-result .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Programa de recompensas */
+        .rewards-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .rewards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .reward-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .reward-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .reward-card:hover::before {
+            height: 10px;
+        }
+
+        .reward-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reward-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .reward-card .points {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        /* Preguntas frecuentes */
+        .faq-section {
+            padding: 100px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-question {
+            background: rgba(0, 86, 179, 0.2);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 1s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-credit h1 {
+                font-size: 2.8rem;
+            }
+            
+            .credit-card {
+                max-width: 350px;
+                height: 220px;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu > li {
+                margin: 0 10px 10px;
+            }
+            
+            .search-container {
+                margin: 15px 0 0;
+                width: 100%;
+            }
+            
+            .search-container input {
+                width: 100%;
+            }
+            
+            .hero-credit {
+                padding-top: 180px;
+                height: auto;
+                padding-bottom: 80px;
+            }
+            
+            .hero-credit h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-credit p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 15px;
+            }
+            
+            .card-number {
+                font-size: 1rem;
+            }
+            
+            .card-name {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .credit-card {
+                height: 180px;
+                padding: 15px;
+            }
+            
+            .card-chip {
+                width: 40px;
+                height: 30px;
+                margin-bottom: 15px;
+            }
+            
+            .card-number span {
+                width: 20%;
+            }
+            
+            .card-logo {
+                font-size: 1.5rem;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .card-contactless {
+                top: 50px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="C:\Users\Jenifer\Pictures\logoadna.jpg" alt="Logo ADNA" class="logo-img">
+                <a href="index.html" class="logo-text">ADNA</a>
+            </div>
+
+            <!-- Menú de navegación -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                
+                <!-- Servicios con submenú -->
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="pago-servicios.html">Pago de Servicios</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Sucursales (sin submenú) -->
+                <li><a href="sucursales.html">Sucursales</a></li>
+                
+                <!-- Menú modificado - versión simplificada -->
+<li>
+    <a href="cuenta-nueva.html">Crear Cuenta</a>
+</li>
+                </li>
+                
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+
+            <!-- Buscador -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-credit">
+        <div class="container hero-content">
+            <div class="hero-text animate">
+                <h1>Tarjeta de Crédito ADNA</h1>
+                <p>Libera tu potencial financiero con nuestra tarjeta de crédito premium, diseñada para ofrecerte beneficios exclusivos y recompensas personalizadas.</p>
+                <div class="hero-btns">
+                    <a href="#solicitar" class="btn">Solicitar Ahora</a>
+                    <a href="#calculadora" class="btn btn-accent">Calcula tus Beneficios</a>
+                </div>
+            </div>
+            
+            <div class="card-container animate delay-1">
+                <div class="credit-card" id="creditCard">
+                    <div class="card-chip">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="card-number">
+                        <span>••••</span>
+                        <span>••••</span>
+                        <span>••••</span>
+                        <span>1234</span>
+                    </div>
+                    <div class="card-holder">Titular de la tarjeta</div>
+                    <div class="card-name">ADRIANA PASTRANA</div>
+                    <div class="card-expiry">
+                        <div>Válida hasta</div>
+                        <div>12/28</div>
+                    </div>
+                    <div class="card-logo">ADNA</div>
+                    <div class="card-contactless">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    
+                    <!-- Parte trasera de la tarjeta -->
+                    <div class="card-back">
+                        <div class="card-magnetic-strip"></div>
+                        <div class="card-cvv">CVV •••</div>
+                        <div class="card-hologram"></div>
+                        <div class="card-signature"></div>
+                        <div class="card-back-text">
+                            Esta tarjeta es propiedad de ADNA Bank. En caso de pérdida o robo, reportar inmediatamente al 87609277.
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 20px; width: 100%;" id="flipCardBtn">Ver Parte Trasera</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selector de tarjetas -->
+    <section class="card-types">
+        <div class="container">
+            <h2 class="section-title animate">Elige tu Tarjeta Ideal</h2>
+            <p class="animate delay-1" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Selecciona la tarjeta que mejor se adapte a tu estilo de vida y necesidades financieras</p>
+            
+            <div class="card-selector animate delay-2">
+                <div class="card-option selected" data-type="gold">
+                    <img src="https://cdn.sanity.io/images/599r6htc/regionalized/df1b0e104dcd523fc8ffc4ad8d951bd42fd3a9e6-1440x810.png?w=1440&h=810&q=75&fit=max&auto=format" alt="Tarjeta Gold">
+                    <div class="card-type-label">Gold</div>
+                </div>
+                <div class="card-option" data-type="platinum">
+                    <img src="https://cdn.sanity.io/images/599r6htc/regionalized/09fc764215e2fdb1a0619cd0cc895333d9cea238-1440x810.png" alt="Tarjeta Platinum">
+                    <div class="card-type-label">Platinum</div>
+                </div>
+                <div class="card-option" data-type="black">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrpc7dRdqQqVNeQsUsN6tBLKQbwNzeD6uAbBSQO7oGNPgPKSZCDS76aqdW_MQF6bmx6-o&usqp=CAU" alt="Tarjeta Black">
+                    <div class="card-type-label">Black</div>
+                </div>
+            </div>
+            
+            <div class="types-container">
+                <div class="type-card gold animate delay-1">
+                    <h3>Gold</h3>
+                    <div class="annual-fee">Cuota anual: $50</div>
+                    <div class="credit-limit">Límite de crédito: Hasta $10,000</div>
+                    <ul>
+                        <li>1.5% cashback en todas tus compras</li>
+                        <li>Seguro de viaje incluido</li>
+                        <li>Acceso a salas VIP en aeropuertos (4 visitas/año)</li>
+                        <li>Asistencia vehicular las 24 horas</li>
+                        <li>Descuentos exclusivos en restaurantes</li>
+                    </ul>
+                    <button class="btn btn-gold">Solicitar Tarjeta Gold</button>
+                </div>
+                
+                <div class="type-card platinum animate delay-2">
+                    <h3>Platinum</h3>
+                    <div class="annual-fee">Cuota anual: $120</div>
+                    <div class="credit-limit">Límite de crédito: Hasta $25,000</div>
+                    <ul>
+                        <li>3% cashback en categorías seleccionadas</li>
+                        <li>Seguro de viaje premium</li>
+                        <li>Acceso ilimitado a salas VIP en aeropuertos</li>
+                        <li>Asistencia personal 24/7</li>
+                        <li>Entradas preferenciales a eventos</li>
+                        <li>Programa de recompensas exclusivas</li>
+                    </ul>
+                    <button class="btn btn-platinum">Solicitar Tarjeta Platinum</button>
+                </div>
+                
+                <div class="type-card black animate delay-3">
+                    <h3>Black</h3>
+                    <div class="annual-fee">Cuota anual: $300</div>
+                    <div class="credit-limit">Límite de crédito: Hasta $100,000</div>
+                    <ul>
+                        <li>5% cashback en todas tus compras</li>
+                        <li>Seguro de viaje de lujo con cobertura extendida</li>
+                        <li>Acceso a salas VIP privadas</li>
+                        <li>Concierge personal</li>
+                        <li>Upgrades automáticos en hoteles y vuelos</li>
+                        <li>Eventos exclusivos para clientes Black</li>
+                        <li>Servicio prioritario 24/7</li>
+                    </ul>
+                    <button class="btn btn-black">Solicitar Tarjeta Black</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de beneficios -->
+    <section class="calculator-section" id="calculadora">
+        <div class="container">
+            <h2 class="section-title animate">Calcula tus Beneficios</h2>
+            <p class="animate delay-1" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Descubre cuánto puedes ahorrar y ganar con tu tarjeta de crédito ADNA</p>
+            
+            <div class="calculator-container animate delay-2">
+                <div class="calculator-grid">
+                    <div class="calculator-inputs">
+                        <div class="form-group">
+                            <label for="card-type">Tipo de Tarjeta</label>
+                            <select id="card-type">
+                                <option value="gold">Gold</option>
+                                <option value="platinum">Platinum</option>
+                                <option value="black">Black</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="monthly-spending">Gasto Mensual Estimado ($)</label>
+                            <div class="range-container">
+                                <input type="range" id="monthly-spending" min="100" max="10000" step="100" value="2000">
+                                <span class="range-value" id="spending-value">2,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="travel-frequency">Viajes al Año</label>
+                            <select id="travel-frequency">
+                                <option value="0">No viajo</option>
+                                <option value="1">1-2 viajes</option>
+                                <option value="2">3-5 viajes</option>
+                                <option value="3">Más de 5 viajes</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dining-spending">Gasto en Restaurantes Mensual ($)</label>
+                            <input type="number" id="dining-spending" value="200">
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-results">
+                        <div class="calculator-result">
+                            <h4>Cashback Anual Estimado</h4>
+                            <div class="value" id="cashback-result">$360</div>
+                        </div>
+                        
+                        <div class="calculator-result">
+                            <h4>Ahorro en Viajes</h4>
+                            <div class="value" id="travel-result">$120</div>
+                        </div>
+                        
+                        <div class="calculator-result">
+                            <h4>Beneficios Totales Estimados</h4>
+                            <div class="value" id="total-result">$480</div>
+                        </div>
+                        
+                        <div class="calculator-result">
+                            <h4>Valor Neto</h4>
+                            <div class="value" id="net-result">$430</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programa de recompensas -->
+    <section class="rewards-section">
+        <div class="container">
+            <h2 class="section-title animate">Programa de Recompensas</h2>
+            <p class="animate delay-1" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Acumula puntos con cada compra y redímelos por increíbles beneficios</p>
+            
+            <div class="rewards-container">
+                <div class="reward-card animate delay-1">
+                    <i class="fas fa-plane"></i>
+                    <h3>Millas de Viaje</h3>
+                    <p>Convierte tus puntos en millas para vuelos nacionales e internacionales con nuestras aerolíneas asociadas.</p>
+                    <div class="points">1 punto = 1 milla</div>
+                </div>
+                
+                <div class="reward-card animate delay-2">
+                    <i class="fas fa-gift"></i>
+                    <h3>Productos Exclusivos</h3>
+                    <p>Redime tus puntos por electrónicos, electrodomésticos y artículos de las mejores marcas.</p>
+                    <div class="points">10,000 puntos = $100 en productos</div>
+                </div>
+                
+                <div class="reward-card animate delay-3">
+                    <i class="fas fa-hotel"></i>
+                    <h3>Estancias en Hoteles</h3>
+                    <p>Disfruta de noches gratis en nuestra red de hoteles premium alrededor del mundo.</p>
+                    <div class="points">25,000 puntos = 1 noche gratis</div>
+                </div>
+                
+                <div class="reward-card animate delay-1">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Entradas a Eventos</h3>
+                    <p>Accede a conciertos, eventos deportivos y culturales con tus puntos.</p>
+                    <div class="points">5,000 puntos = 1 entrada</div>
+                </div>
+                
+                <div class="reward-card animate delay-2">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Crédito en Estado de Cuenta</h3>
+                    <p>Usa tus puntos para pagar tu saldo o reducir el monto a pagar en tu próxima factura.</p>
+                    <div class="points">10,000 puntos = $100 de crédito</div>
+                </div>
+                
+                <div class="reward-card animate delay-3">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Donaciones</h3>
+                    <p>Convierte tus puntos en donaciones para causas sociales y organizaciones benéficas.</p>
+                    <div class="points">1 punto = $0.01 donados</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title animate">Preguntas Frecuentes</h2>
+            <p class="animate delay-1" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Resuelve tus dudas sobre nuestra tarjeta de crédito</p>
+            
+            <div class="faq-container">
+                <div class="faq-item animate delay-1">
+                    <div class="faq-question">
+                        <span>¿Cuáles son los requisitos para obtener una tarjeta de crédito ADNA?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Los requisitos varían según el tipo de tarjeta. Para la tarjeta Gold necesitas: tener al menos 18 años, ingresos mínimos de $800 mensuales, historial crediticio positivo y residencia en el país. Para las tarjetas Platinum y Black los requisitos son más exigentes, incluyendo ingresos mínimos de $2,000 y $5,000 mensuales respectivamente, y un excelente historial crediticio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-2">
+                    <div class="faq-question">
+                        <span>¿Cómo se calculan los intereses de mi tarjeta?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Los intereses se calculan sobre el saldo promedio diario con una tasa anual fija que varía según tu perfil crediticio (desde 18% hasta 30% anual). Solo aplican si no pagas el total de tu factura antes de la fecha límite. Te recomendamos siempre pagar el total para evitar intereses.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-3">
+                    <div class="faq-question">
+                        <span>¿Qué debo hacer si pierdo mi tarjeta o es robada?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Puedes bloquear tu tarjeta inmediatamente de tres formas: 1) Desde la app ADNA en la sección "Tarjetas", 2) Llamando a nuestro centro de atención al cliente las 24 horas al 87609277, o 3) En cualquier sucursal ADNA Bank. No eres responsable por cargos no autorizados reportados dentro de las primeras 48 horas.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-1">
+                    <div class="faq-question">
+                        <span>¿Cómo funciona el programa de cashback?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>El cashback es un porcentaje de tus compras que se acumula como crédito en tu cuenta. Para la tarjeta Gold es 1.5% en todas las compras, Platinum 3% en categorías seleccionadas y 1% en otras, y Black 5% en todas las compras. El cashback se acredita automáticamente al final de cada ciclo de facturación y puedes usarlo para reducir tu pago o acumularlo para beneficios mayores.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-2">
+                    <div class="faq-question">
+                        <span>¿Puedo aumentar mi límite de crédito?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, después de 6 meses de uso responsable de tu tarjeta puedes solicitar un aumento de límite. Evaluaremos tu historial de pagos, capacidad de pago y perfil crediticio. También puedes recibir aumentos automáticos si mantienes un buen comportamiento financiero. Los clientes Black tienen acceso a aumentos especiales previa evaluación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de solicitud -->
+    <section class="calculator-section" id="solicitar" style="background: rgba(0, 0, 0, 0.3);">
+        <div class="container">
+            <h2 class="section-title animate">Solicita tu Tarjeta Ahora</h2>
+            <p class="animate delay-1" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Completa este formulario y recibe tu tarjeta de crédito ADNA en pocos pasos</p>
+            
+            <form id="creditCardForm" class="animate delay-2" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group">
+                    <label for="fullName">Nombre Completo</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idNumber">Número de Identificación</label>
+                    <input type="text" id="idNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="monthlyIncome">Ingresos Mensuales ($)</label>
+                    <input type="number" id="monthlyIncome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardTypeRequested">Tarjeta Solicitada</label>
+                    <select id="cardTypeRequested" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="gold">Gold</option>
+                        <option value="platinum">Platinum</option>
+                        <option value="black">Black</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" style="margin-top: 30px;">
+                    <button type="submit" class="btn" style="width: 100%;">Enviar Solicitud</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>ADNA Bank</h3>
+                    <p>Innovación financiera diseñada especialmente para ti. Tu éxito es nuestro compromiso.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjetas de Crédito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Soporte en Línea</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Descargar Apps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 504-8760-9277</li>
+                        <li><i class="fas fa-envelope"></i> contacto@adnabank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. San Francisco de la Paz 1234</li>
+                        <li><i class="fas fa-clock"></i> Lunes a Viernes 8am - 6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ADNA Bank. Todos los derechos reservados. Diseñado con pasión para Adriana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Buscador
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            // Primero busca en la página actual
+            const pageContent = document.body.textContent.toLowerCase();
+            if (pageContent.includes(searchTerm)) {
+                // Resaltar el texto encontrado
+                const regex = new RegExp(searchTerm, 'gi');
+                document.body.innerHTML = document.body.innerHTML.replace(regex, match => 
+                    `<span style="background-color: yellow; color: black;">${match}</span>`
+                );
+                
+                // Desplazarse al primer resultado
+                const firstMatch = document.querySelector('span[style="background-color: yellow; color: black;"]');
+                if (firstMatch) {
+                    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } else {
+                // Si no encuentra en la página, buscar en internet
+                const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerm + ' site:adnabank.com')}`;
+                window.open(searchUrl, '_blank');
+            }
+        });
+
+        // Permitir búsqueda al presionar Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchButton').click();
+            }
+        });
+
+        // Tarjeta 3D interactiva
+        const creditCard = document.getElementById('creditCard');
+        const flipCardBtn = document.getElementById('flipCardBtn');
+        let isFlipped = false;
+
+        flipCardBtn.addEventListener('click', function() {
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                creditCard.classList.add('card-flipped');
+                flipCardBtn.textContent = 'Ver Parte Delantera';
+            } else {
+                creditCard.classList.remove('card-flipped');
+                flipCardBtn.textContent = 'Ver Parte Trasera';
+            }
+        });
+
+        // Selector de tipo de tarjeta
+        const cardOptions = document.querySelectorAll('.card-option');
+        cardOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remover selección anterior
+                document.querySelector('.card-option.selected').classList.remove('selected');
+                
+                // Agregar selección nueva
+                this.classList.add('selected');
+                
+                // Cambiar color de la tarjeta según el tipo seleccionado
+                const cardType = this.getAttribute('data-type');
+                let gradient;
+                
+                switch(cardType) {
+                    case 'gold':
+                        gradient = 'linear-gradient(135deg, #D4AF37, #FFD700)';
+                        break;
+                    case 'platinum':
+                        gradient = 'linear-gradient(135deg, #999, #E5E4E2)';
+                        break;
+                    case 'black':
+                        gradient = 'linear-gradient(135deg, #333, #121212)';
+                        break;
+                }
+                
+                creditCard.style.background = gradient;
+            });
+        });
+
+        // Calculadora de beneficios
+        const monthlySpending = document.getElementById('monthly-spending');
+        const spendingValue = document.getElementById('spending-value');
+        const cardType = document.getElementById('card-type');
+        const travelFrequency = document.getElementById('travel-frequency');
+        
+        // Actualizar valor del rango
+        monthlySpending.addEventListener('input', function() {
+            spendingValue.textContent = Number(this.value).toLocaleString();
+            calculateBenefits();
+        });
+        
+        // Calcular beneficios cuando cambia cualquier valor
+        [cardType, travelFrequency].forEach(element => {
+            element.addEventListener('change', calculateBenefits);
+        });
+        
+        function calculateBenefits() {
+            const spending = Number(monthlySpending.value);
+            const type = cardType.value;
+            const travel = Number(travelFrequency.value);
+            
+            let cashbackRate;
+            switch(type) {
+                case 'gold':
+                    cashbackRate = 0.015;
+                    break;
+                case 'platinum':
+                    cashbackRate = 0.03;
+                    break;
+                case 'black':
+                    cashbackRate = 0.05;
+                    break;
+            }
+            
+            const annualCashback = spending * cashbackRate * 12;
+            const travelSavings = travel * 120;
+            const totalBenefits = annualCashback + travelSavings;
+            
+            let annualFee;
+            switch(type) {
+                case 'gold':
+                    annualFee = 50;
+                    break;
+                case 'platinum':
+                    annualFee = 120;
+                    break;
+                case 'black':
+                    annualFee = 300;
+                    break;
+            }
+            
+            const netValue = totalBenefits - annualFee;
+            
+            document.getElementById('cashback-result').textContent = '$' + Math.round(annualCashback).toLocaleString();
+            document.getElementById('travel-result').textContent = '$' + Math.round(travelSavings).toLocaleString();
+            document.getElementById('total-result').textContent = '$' + Math.round(totalBenefits).toLocaleString();
+            document.getElementById('net-result').textContent = '$' + Math.round(netValue).toLocaleString();
+        }
+        
+        // Calcular beneficios al cargar la página
+        calculateBenefits();
+
+        // Preguntas frecuentes
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Cerrar otros items abiertos
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Alternar el item actual
+                item.classList.toggle('active');
+            });
+        });
+
+        // Formulario de solicitud
+        document.getElementById('creditCardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí normalmente enviarías los datos al servidor
+            alert('¡Gracias por tu solicitud de tarjeta de crédito! Hemos recibido tu información y nos pondremos en contacto contigo en un plazo máximo de 24 horas para continuar con el proceso.');
+            
+            // Limpiar el formulario
+            this.reset();
+        });
+
+        // Animaciones al cargar
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Inicializar
+        window.addEventListener('load', function() {
+            animateOnScroll();
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>

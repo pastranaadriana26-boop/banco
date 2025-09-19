@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADNA Bank - Cuentas de Ahorro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #ff6b6b;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #00c9a7;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a4c, #121926);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            background: rgba(18, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(18, 25, 38, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(360deg);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Menú de navegación */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+
+        .submenu a {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Buscador */
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: white;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            width: 300px;
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .savings-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1604594849809-dfedbc827105?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .savings-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .savings-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, var(--light), #a3b1ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .savings-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.6);
+        }
+
+        /* Nuevo Carrusel de imágenes */
+        .modern-carousel {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 80px 0;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .modern-carousel:hover {
+            transform: translateY(-10px);
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease, transform 1s ease;
+            transform: scale(0.95);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease;
+        }
+
+        .carousel-slide.active img {
+            transform: scale(1.05);
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 40px;
+            color: white;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.8s ease 0.3s;
+        }
+
+        .carousel-slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .slide-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--secondary);
+            transform: scale(1.3);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-arrow:hover {
+            background: var(--secondary);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        /* Tipos de cuentas */
+        .account-types {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* Nuevos estilos para tarjetas de cuenta */
+        .account-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .account-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .account-card:hover::before {
+            height: 10px;
+        }
+
+        .account-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.5s ease;
+        }
+
+        .account-card:hover i {
+            transform: scale(1.2);
+        }
+
+        .account-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .account-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .account-card:hover h3::after {
+            width: 100%;
+        }
+
+        .account-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--success);
+            position: relative;
+        }
+
+        .account-card .price span {
+            font-size: 1rem;
+            color: var(--light);
+        }
+
+        .account-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .account-card ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .account-card ul li:hover {
+            transform: translateX(5px);
+        }
+
+        .account-card ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            transition: all 0.3s ease;
+        }
+
+        .account-card ul li:hover::before {
+            color: var(--secondary);
+            transform: scale(1.3);
+        }
+
+        /* Beneficios */
+        .benefits-section {
+            padding: 100px 0;
+        }
+
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        /* Nuevos estilos para tarjetas de beneficios */
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0),
+                rgba(0, 168, 232, 0.1),
+                rgba(255, 255, 255, 0)
+            );
+            transform: rotate(30deg);
+            transition: all 0.7s ease;
+        }
+
+        .benefit-card:hover::before {
+            animation: shine 1.5s;
+        }
+
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .benefit-card h3 i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover h3 i {
+            transform: rotate(15deg);
+        }
+
+        .benefit-card p {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sección de información detallada */
+        .info-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .info-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .info-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-box ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* Sección de preguntas frecuentes */
+        .faq-section {
+            padding: 100px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.2);
+        }
+
+        .faq-question {
+            padding: 20px 30px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 86, 179, 0.1);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+            background: rgba(0, 86, 179, 0.05);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 20px 30px;
+        }
+
+        /* Requisitos */
+        .requirements-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .requirements-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .requirements-container ul {
+            columns: 2;
+            list-style: none;
+        }
+
+        .requirements-container ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            break-inside: avoid;
+        }
+
+        .requirements-container ul li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Comparativa */
+        .comparison-section {
+            padding: 100px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th, 
+        .comparison-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table th {
+            background: rgba(0, 86, 179, 0.3);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(0, 86, 179, 0.1);
+        }
+
+        .comparison-table .feature {
+            font-weight: 500;
+        }
+
+        .comparison-table .yes {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .comparison-table .no {
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        /* Testimonios */
+        .testimonials-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonials-slider {
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card .quote {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-card .author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .testimonial-card .author-info h4 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .testimonial-card .author-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-container {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Títulos de sección corregidos */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 0 auto 20px;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            display: block;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .animate.section-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .animate.section-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animaciones de entrada */
+        .animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* Resaltado de búsqueda */
+        .highlight {
+            background-color: yellow;
+            color: black;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .savings-hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .savings-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .requirements-container ul {
+                columns: 1;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .modern-carousel {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu > li {
+                margin: 0 10px 10px;
+            }
+            
+            .search-container {
+                margin: 15px 0 0;
+                width: 100%;
+            }
+            
+            .search-container input {
+                width: 100%;
+            }
+            
+            .savings-hero {
+                height: auto;
+                padding: 120px 0 60px;
+            }
+            
+            .savings-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .savings-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .modern-carousel {
+                height: 400px;
+                margin: 40px 0;
+            }
+            
+            .cta-container {
+                padding: 40px 20px;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modern-carousel {
+                height: 350px;
+            }
+            
+            .slide-content {
+                padding: 20px;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.5rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="C:\Users\Jenifer\Pictures\logoadna.jpg" alt="Logo ADNA" class="logo-img">
+                <a href="index.html" class="logo-text">ADNA</a>
+            </div>
+
+            <!-- Menú de navegación -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                
+                <!-- Servicios con submenú -->
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                        <li><a href="seguros.html">Seguros</a></li>
+                        <li><a href="pago-servicios.html">Pago de Servicios</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Sucursales (sin submenú) -->
+                <li><a href="sucursales.html">Sucursales</a></li>
+                
+               <!-- Menú modificado - versión simplificada -->
+<li>
+    <a href="cuenta-nueva.html">Crear Cuenta</a>
+</li>
+                </li>
+                
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+
+            <!-- Buscador -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="savings-hero">
+        <div class="container savings-hero-content animate">
+            <h1>Cuentas de Ahorro ADNA</h1>
+            <p>La forma más inteligente de guardar tu dinero mientras ganas intereses y disfrutas de beneficios exclusivos</p>
+            <a href="cuenta-nueva.html" class="btn">Abrir Cuenta Ahora</a>
+        </div>
+    </section>
+
+    <!-- Nuevo Carrusel de imágenes -->
+    <div class="container">
+        <div class="modern-carousel animate delay-1">
+            <div class="carousel-slide active">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1511&q=80" alt="Ahorro inteligente">
+                <div class="slide-content">
+                    <h3>Haz crecer tu dinero con nuestros intereses competitivos</h3>
+                    <p>Nuestras tasas de interés superan el promedio del mercado, permitiéndote maximizar tus ahorros sin riesgos.</p>
+                    <a href="#" class="btn">Conoce más</a>
+                </div>
+            </div>
+            
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1604594849809-dfedbc827105?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Banca digital">
+                <div class="slide-content">
+                    <h3>Acceso 24/7 desde nuestra app móvil</h3>
+                    <p>Controla tus ahorros desde cualquier lugar con nuestra plataforma digital galardonada como la mejor del país.</p>
+                    <a href="#" class="btn">Descargar app</a>
+                </div>
+            </div>
+            
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1535320903710-d993d3d77d29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Seguridad bancaria">
+                <div class="slide-content">
+                    <h3>Protección avanzada para tus ahorros</h3>
+                    <p>Sistema de seguridad multicapa con verificación biométrica y monitoreo constante contra fraudes.</p>
+                    <a href="#" class="btn">Seguridad ADNA</a>
+                </div>
+            </div>
+            
+            <div class="carousel-nav">
+                <div class="carousel-dot active" data-slide="0"></div>
+                <div class="carousel-dot" data-slide="1"></div>
+                <div class="carousel-dot" data-slide="2"></div>
+            </div>
+            
+            <div class="carousel-arrow carousel-prev"><i class="fas fa-chevron-left"></i></div>
+            <div class="carousel-arrow carousel-next"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </div>
+
+    <!-- Tipos de cuentas -->
+    <section class="account-types">
+        <div class="container">
+            <h2 class="section-title animate">Nuestros Tipos de Cuentas de Ahorro</h2>
+            <p class="section-subtitle animate delay-1">Elige la cuenta que mejor se adapte a tus necesidades financieras y comienza a hacer crecer tu dinero hoy mismo</p>
+            
+            <div class="account-grid">
+                <div class="account-card animate delay-1">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Ahorro Regular</h3>
+                    <p>Perfecta para empezar a construir tu futuro financiero con flexibilidad y beneficios básicos</p>
+                    <div class="price">4.5% <span>tasa anual</span></div>
+                    <ul>
+                        <li>Depósito mínimo: L.500</li>
+                        <li>Sin comisiones por manejo de cuenta</li>
+                        <li>Retiros ilimitados en cajeros ADNA</li>
+                        <li>Tarjeta de débito gratuita</li>
+                        <li>Banca en línea y móvil</li>
+                        <li>Transferencias sin costo entre cuentas ADNA</li>
+                        <li>Estado de cuenta mensual gratuito</li>
+                    </ul>
+                    <a href="cuenta-nueva.html" class="btn">Abrir Cuenta</a>
+                </div>
+                
+                <div class="account-card animate delay-2">
+                    <i class="fas fa-coins"></i>
+                    <h3>Ahorro Plus</h3>
+                    <p>Mayores beneficios para quienes ahorran más, con tasas preferenciales y seguros incluidos</p>
+                    <div class="price">5.25% <span>tasa anual</span></div>
+                    <ul>
+                        <li>Depósito mínimo: L.5,000</li>
+                        <li>Tasa de interés preferencial</li>
+                        <li>Seguro de protección de saldo hasta L.100,000</li>
+                        <li>Asesor financiero personalizado</li>
+                        <li>Retiros internacionales sin comisión</li>
+                        <li>Tarjeta de débito con cashback del 1%</li>
+                        <li>Notificaciones instantáneas de movimientos</li>
+                        <li>Acceso a promociones exclusivas</li>
+                    </ul>
+                    <a href="cuenta-nueva.html" class="btn">Abrir Cuenta</a>
+                </div>
+                
+                <div class="account-card animate delay-3">
+                    <i class="fas fa-child-reaching"></i>
+                    <h3>Ahorro Infantil</h3>
+                    <p>Inicia a tus hijos en el mundo del ahorro con nuestro programa educativo especial</p>
+                    <div class="price">5.75% <span>tasa anual</span></div>
+                    <ul>
+                        <li>Depósito mínimo: L.100</li>
+                        <li>Tasa especial para menores de edad</li>
+                        <li>Programa de ahorro educativo con metas</li>
+                        <li>App con juegos financieros educativos</li>
+                        <li>Certificados de ahorro semestrales</li>
+                        <li>Sin comisiones por ningún concepto</li>
+                        <li>Regalo de bienvenida para nuevos clientes</li>
+                        <li>Talleres de educación financiera para niños</li>
+                    </ul>
+                    <a href="cuenta-nueva.html" class="btn">Abrir Cuenta</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title animate">Beneficios Exclusivos</h2>
+            <p class="section-subtitle animate delay-1">Descubre todo lo que ganarás al abrir tu cuenta de ahorros con nosotros y cómo podemos ayudarte a alcanzar tus metas financieras</p>
+            
+            <div class="benefits-container">
+                <div class="benefit-card animate delay-1">
+                    <h3><i class="fas fa-percentage"></i> Tasas competitivas</h3>
+                    <p>Disfruta de algunas de las tasas de interés más altas del mercado para hacer crecer tus ahorros más rápido. Nuestras tasas son revisadas trimestralmente para mantenernos siempre competitivos.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-2">
+                    <h3><i class="fas fa-shield-alt"></i> Seguridad garantizada</h3>
+                    <p>Tus ahorros están protegidos con nuestro sistema de seguridad multicapa que incluye verificación biométrica, encriptación de 256 bits y seguro contra fraudes con cobertura total.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-3">
+                    <h3><i class="fas fa-mobile-alt"></i> Acceso 24/7</h3>
+                    <p>Administra tus ahorros en cualquier momento desde nuestra app móvil o banca en línea, con todas las funcionalidades disponibles las 24 horas del día, los 365 días del año.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-1">
+                    <h3><i class="fas fa-hand-holding-usd"></i> Sin comisiones ocultas</h3>
+                    <p>Sin cargos por manejo de cuenta, transferencias entre cuentas ADNA o retiros en nuestra red de cajeros. Solo pagas por servicios adicionales que realmente utilices.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-2">
+                    <h3><i class="fas fa-gift"></i> Programa de recompensas</h3>
+                    <p>Acumula puntos por tus ahorros que puedes canjear por premios, descuentos en comercios afiliados, millas aéreas o incluso incrementar tu tasa de interés temporalmente.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-3">
+                    <h3><i class="fas fa-user-tie"></i> Asesoría financiera</h3>
+                    <p>Acceso gratuito a nuestros expertos en planeación financiera para ayudarte a establecer metas realistas, crear presupuestos y desarrollar estrategias de ahorro personalizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de información detallada -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title animate">Más sobre nuestras cuentas de ahorro</h2>
+            <p class="section-subtitle animate delay-1">Información detallada para que tomes la mejor decisión financiera</p>
+            
+            <div class="info-container">
+                <div class="info-box animate delay-1">
+                    <h3>¿Cómo funcionan los intereses?</h3>
+                    <ul>
+                        <li>Los intereses se calculan diariamente sobre el saldo promedio</li>
+                        <li>Se capitalizan y pagan mensualmente</li>
+                        <li>Tasas variables según el tipo de cuenta y saldo promedio</li>
+                        <li>Sin retención de impuestos para cuentas con saldo menor a L.100,000</li>
+                        <li>Bonificación del 0.25% adicional por ahorro consistente</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box animate delay-2">
+                    <h3>Ventajas exclusivas</h3>
+                    <ul>
+                        <li>Exención de comisiones en pagos de servicios básicos</li>
+                        <li>Descuentos especiales en seguros al mantener saldos promedios</li>
+                        <li>Acceso preferencial a productos de inversión</li>
+                        <li>Prioridad en atención en sucursales</li>
+                        <li>Invitaciones a eventos financieros exclusivos</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box animate delay-3">
+                    <h3>Herramientas digitales</h3>
+                    <ul>
+                        <li>App móvil con reconocimiento facial</li>
+                        <li>Alertas personalizadas de movimientos</li>
+                        <li>Metas de ahorro con seguimiento visual</li>
+                        <li>Análisis de gastos y categorización automática</li>
+                        <li>Transferencias programadas y recurrentes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de preguntas frecuentes -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title animate">Preguntas Frecuentes</h2>
+            <p class="section-subtitle animate delay-1">Resolvemos tus dudas sobre nuestras cuentas de ahorro</p>
+            
+            <div class="faq-container">
+                <div class="faq-item animate delay-1">
+                    <div class="faq-question">
+                        <span>¿Qué documentos necesito para abrir una cuenta de ahorros?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Para abrir una cuenta de ahorros en ADNA necesitas presentar: documento de identidad vigente (DNI, pasaporte o RTN), comprobante de domicilio no mayor a 3 meses (recibo de luz, agua o teléfono), y en algunos casos, referencias bancarias. Para cuentas infantiles, se requiere además el documento de identidad del padre/madre o tutor legal.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-2">
+                    <div class="faq-question">
+                        <span>¿Cuál es el saldo mínimo requerido?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>El saldo mínimo varía según el tipo de cuenta: L.500 para Ahorro Regular, L.5,000 para Ahorro Plus, y L.100 para Ahorro Infantil. Estos montos corresponden al depósito inicial y al saldo promedio mensual requerido para evitar comisiones. Consulta con un asesor por promociones especiales que podrían reducir estos requisitos.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-3">
+                    <div class="faq-question">
+                        <span>¿Cómo puedo acceder a mi cuenta?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Puedes acceder a tu cuenta de ahorros ADNA a través de múltiples canales: nuestra app móvil disponible para iOS y Android, banca por internet desde cualquier navegador, red de cajeros automáticos (más de 1,200 en todo el país), sucursales físicas, y nuestro centro de atención telefónica disponible 24/7.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-1">
+                    <div class="faq-question">
+                        <span>¿Qué seguridad ofrece ADNA para mis ahorros?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>En ADNA implementamos un sistema de seguridad multicapa que incluye: encriptación de 256 bits en todas las transacciones, verificación biométrica, tokens de seguridad dinámicos, monitoreo constante de actividad sospechosa, seguro contra fraudes con cobertura total, y garantía de fondos por hasta L.500,000 según regulaciones bancarias nacionales.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-2">
+                    <div class="faq-question">
+                        <span>¿Puedo tener más de una cuenta de ahorros?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, puedes tener hasta 3 cuentas de ahorro a tu nombre (de diferentes tipos) y cuentas adicionales para menores bajo tu tutela. Cada cuenta mantiene sus características y beneficios independientes. Recomendamos diversificar tus ahorros según objetivos específicos (emergencias, metas a corto/largo plazo, educación, etc.).</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate delay-3">
+                    <div class="faq-question">
+                        <span>¿Qué sucede si no mantengo el saldo mínimo?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Si tu saldo promedio mensual es inferior al mínimo requerido, se aplicará una comisión de L.50 para cuentas Regular, L.100 para cuentas Plus, mientras que las cuentas Infantiles no tienen penalización. Te enviaremos alertas oportunas para que puedas regularizar tu saldo. En casos excepcionales, podemos ofrecer periodos de gracia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requisitos -->
+    <section class="requirements-section">
+        <div class="container">
+            <h2 class="section-title animate">Requisitos para Abrir tu Cuenta</h2>
+            <p class="section-subtitle animate delay-1">Prepara estos documentos para un proceso rápido y sencillo</p>
+            
+            <div class="requirements-container animate delay-2">
+                <ul>
+                    <li>Documento de identidad vigente (DNI, pasaporte o RTN)</li>
+                    <li>Comprobante de domicilio no mayor a 3 meses (luz, agua o teléfono)</li>
+                    <li>Fotografía reciente tamaño carnet (para cuentas presenciales)</li>
+                    <li>Depósito inicial mínimo (varía según tipo de cuenta)</li>
+                    <li>Formulario de apertura de cuenta debidamente llenado</li>
+                    <li>Referencias personales o bancarias (para algunos tipos de cuenta)</li>
+                    <li>Documento de identidad de padres/tutores (para cuentas infantiles)</li>
+                    <li>Partida de nacimiento (para cuentas infantiles)</li>
+                    <li>Constancia de ingresos (para cuentas Plus con saldos superiores a L.50,000)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparativa -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title animate">Comparativa de Cuentas</h2>
+            <p class="section-subtitle animate delay-1">Elige la opción que mejor se adapte a tus necesidades financieras</p>
+            
+            <table class="comparison-table animate delay-2">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Ahorro Regular</th>
+                        <th>Ahorro Plus</th>
+                        <th>Ahorro Infantil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature">Tasa de interés anual</td>
+                        <td class="yes">4.5%</td>
+                        <td class="yes">5.25%</td>
+                        <td class="yes">5.75%</td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Depósito mínimo</td>
+                        <td>L.500</td>
+                        <td>L.5,000</td>
+                        <td>L.100</td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Seguro de saldo</td>
+                        <td class="no">No</td>
+                        <td class="yes">Hasta L.100,000</td>
+                        <td class="no">No</td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Tarjeta débito con cashback</td>
+                        <td class="no">No</td>
+                        <td class="yes">1%</td>
+                        <td class="no">No</td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Retiros internacionales</td>
+                        <td class="no">Con comisión</td>
+                        <td class="yes">Sin comisión</td>
+                        <td class="no">No disponible</td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Asesor financiero</td>
+                        <td class="no">Básico</td>
+                        <td class="yes">Personalizado</td>
+                        <td class="no">Básico</td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Programa educativo</td>
+                        <td class="no">No</td>
+                        <td class="no">No</td>
+                        <td class="yes">Sí</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-container animate">
+                <div class="cta-content">
+                    <h2>¿Listo para empezar a ahorrar?</h2>
+                    <p>Abra su cuenta de ahorros ADNA hoy mismo y comience a disfrutar de todos los beneficios que tenemos para usted. Nuestro proceso de apertura es rápido, sencillo y completamente seguro.</p>
+                    <a href="cuenta-nueva.html" class="btn">Abrir Cuenta Ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>ADNA Bank</h3>
+                    <p>Innovación financiera diseñada especialmente para ti. Tu éxito es nuestro compromiso.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjetas de Crédito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Soporte en Línea</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Descargar Apps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 504-8760-9277</li>
+                        <li><i class="fas fa-envelope"></i> contacto@adnabank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. San Francisco de la Paz</li>
+                        <li><i class="fas fa-clock"></i> Lunes a Viernes 8am - 6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ADNA Bank. Todos los derechos reservados. Diseñado con pasión para Adriana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Manejo del formulario
+        document.getElementById('accountForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar el formulario
+            if (!this.checkValidity()) {
+                alert('Por favor complete todos los campos requeridos correctamente.');
+                return;
+            }
+            
+            // Obtener los datos del formulario
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                idType: document.getElementById('idType').value,
+                idNumber: document.getElementById('idNumber').value,
+                birthDate: document.getElementById('birthDate').value,
+                gender: document.getElementById('gender').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                altPhone: document.getElementById('altPhone').value,
+                country: document.getElementById('country').value,
+                department: document.getElementById('department').value,
+                city: document.getElementById('city').value,
+                address: document.getElementById('address').value,
+                accountType: document.getElementById('accountType').value,
+                initialDeposit: document.getElementById('initialDeposit').value,
+                occupation: document.getElementById('occupation').value,
+                monthlyIncome: document.getElementById('monthlyIncome').value,
+                purpose: document.getElementById('purpose').value,
+                acceptTerms: document.getElementById('termsCheck').checked,
+                acceptMarketing: document.getElementById('marketingCheck').checked,
+                timestamp: new Date().toISOString(),
+                accountNumber: 'ADNA-' + Math.floor(100000 + Math.random() * 900000)
+            };
+            
+            // Deshabilitar el botón de enviar
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').textContent = 'Procesando...';
+            
+            // Simular envío al servidor
+            setTimeout(() => {
+                // Guardar en localStorage
+                saveAccountToLocalStorage(formData);
+                
+                // Enviar notificaciones por WhatsApp
+                sendWhatsAppNotifications(formData);
+                
+                // Mostrar sección de confirmación
+                document.getElementById('formSection').style.display = 'none';
+                document.getElementById('confirmationSection').style.display = 'block';
+                
+                // Habilitar el botón de nuevo
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').textContent = 'Enviar Solicitud';
+            }, 2000);
+        });
+        
+        // Función para guardar la cuenta en localStorage
+        function saveAccountToLocalStorage(accountData) {
+            let accounts = JSON.parse(localStorage.getItem('adnaAccounts')) || [];
+            accounts.push(accountData);
+            localStorage.setItem('adnaAccounts', JSON.stringify(accounts));
+        }
+        
+        // Función MEJORADA para enviar notificaciones automáticas por WhatsApp
+        function sendWhatsAppNotifications(accountData) {
+            // 1. Notificación para el ADMINISTRADOR (tu número)
+            const adminPhone = "50487609277"; // Tu número en formato internacional sin +
+            const adminMessage = `*¡NUEVA CUENTA CREADA EN ADNA BANK!*%0A%0A` +
+                               `📌 *Cliente:* ${accountData.firstName} ${accountData.lastName}%0A` +
+                               `📝 *Tipo de Cuenta:* ${accountData.accountType}%0A` +
+                               `🔢 *Número de Cuenta:* ${accountData.accountNumber}%0A` +
+                               `📅 *Fecha de Registro:* ${new Date().toLocaleString()}%0A%0A` +
+                               `📱 *Teléfono:* ${accountData.phone}%0A` +
+                               `📧 *Email:* ${accountData.email}%0A` +
+                               `💰 *Depósito Inicial:* L.${accountData.initialDeposit}%0A%0A` +
+                               `📍 *Dirección:* ${accountData.address}, ${accountData.city}, ${accountData.department}`;
+            
+            // 2. Notificación para el CLIENTE
+            const clientPhone = accountData.phone.replace(/\D/g, ''); // Limpiar formato
+            const clientMessage = `*¡BIENVENIDO/A A ADNA BANK!*%0A%0A` +
+                                 `Estimado/a ${accountData.firstName} ${accountData.lastName},%0A%0A` +
+                                 `✅ Tu cuenta ${accountData.accountType} ha sido creada exitosamente.%0A%0A` +
+                                 `*Detalles de tu cuenta:*%0A` +
+                                 `➤ Número: ${accountData.accountNumber}%0A` +
+                                 `➤ Tipo: ${accountData.accountType}%0A` +
+                                 `➤ Depósito inicial: L.${accountData.initialDeposit}%0A%0A` +
+                                 `*Próximos pasos:*%0A` +
+                                 `1. Recibirás un email con instrucciones%0A` +
+                                 `2. Descarga nuestra app móvil%0A` +
+                                 `3. Activa tu tarjeta al recibirla%0A%0A` +
+                                 `¿Preguntas? Contáctanos:%0A` +
+                                 `📞 800-ADNA-123%0A` +
+                                 `💬 https://wa.me/504800ADNA123`;
+            
+            // Enviar notificación al ADMINISTRADOR (se abre automáticamente)
+            setTimeout(() => {
+                window.open(`https://wa.me/${adminPhone}?text=${adminMessage}`, '_blank');
+                
+                // Enviar notificación al CLIENTE (si el número es válido)
+                if (clientPhone.length >= 8) {
+                    setTimeout(() => {
+                        window.open(`https://wa.me/${clientPhone}?text=${clientMessage}`, '_blank');
+                    }, 1000);
+                }
+            }, 500);
+        }
+
+        // Validación del depósito inicial según tipo de cuenta
+        document.getElementById('accountType')?.addEventListener('change', function() {
+            const depositField = document.getElementById('initialDeposit');
+            if (this.value === 'Ahorro') {
+                depositField.min = 500;
+                depositField.placeholder = 'Mínimo L.500';
+            } else if (this.value === 'Corriente') {
+                depositField.min = 2000;
+                depositField.placeholder = 'Mínimo L.2,000';
+            } else if (this.value === 'Nómina') {
+                depositField.min = 0;
+                depositField.placeholder = 'No requiere depósito inicial';
+            } else if (this.value === 'Estudiante') {
+                depositField.min = 100;
+                depositField.placeholder = 'Mínimo L.100';
+            }
+        });
+        
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Buscador mejorado
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            
+            if (!searchTerm) return;
+            
+            // Primero busca en la página actual
+            const pageContent = document.body.textContent.toLowerCase();
+            if (pageContent.includes(searchTerm)) {
+                // Quitar resaltados anteriores
+                const oldHighlights = document.querySelectorAll('.highlight');
+                oldHighlights.forEach(el => {
+                    const parent = el.parentNode;
+                    parent.replaceChild(document.createTextNode(el.textContent), el);
+                    parent.normalize();
+                });
+                
+                // Resaltar el texto encontrado
+                const regex = new RegExp(searchTerm, 'gi');
+                document.body.innerHTML = document.body.innerHTML.replace(
+                    regex, 
+                    match => `<span class="highlight">${match}</span>`
+                );
+                
+                // Desplazarse al primer resultado
+                const firstMatch = document.querySelector('.highlight');
+                if (firstMatch) {
+                    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Animación de atención
+                    firstMatch.style.animation = 'pulse 1s 3';
+                    setTimeout(() => {
+                        firstMatch.style.animation = '';
+                    }, 3000);
+                }
+            } else {
+                // Si no encuentra en la página, buscar en internet
+                const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerm + ' site:adnabank.com')}`;
+                window.open(searchUrl, '_blank');
+            }
+        });
+
+        // Permitir búsqueda al presionar Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchButton').click();
+            }
+        });
+
+        // Carrusel de imágenes
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = slides.length;
+
+        // Función para mostrar slide
+        function showSlide(index) {
+            // Ocultar todos los slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Mostrar slide actual
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        // Event listeners para flechas
+        document.querySelector('.carousel-prev')?.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        });
+
+        document.querySelector('.carousel-next')?.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        });
+
+        // Event listeners para dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Autoavance del carrusel
+        let slideInterval = setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Pausar autoavance al interactuar
+        const carousel = document.querySelector('.modern-carousel');
+        carousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        carousel.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                showSlide(currentSlide);
+            }, 5000);
+        });
+
+        // Preguntas frecuentes interactivas
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+                
+                // Cerrar otros items si están abiertos
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Animaciones al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mostrar elementos con animación
+            const animateElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animateElements.forEach(el => observer.observe(el));
+            
+            // Iniciar carrusel
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>

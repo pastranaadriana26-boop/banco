@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADNA Bank - Contáctanos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #ff6b6b;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #00c9a7;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a2a4c, #121926);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Header */
+        header {
+            background: rgba(18, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(18, 25, 38, 0.98);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            transition: transform 0.5s ease;
+        }
+        .logo-img:hover {
+            transform: rotate(360deg);
+        }
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Menú de navegación */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+        .nav-menu a.active {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--secondary);
+        }
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+        .submenu a {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1579783902614-a3fb3927864f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 86, 179, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 1000px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.1;
+            background: linear-gradient(45deg, var(--light), #a3b1ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .owner-photo {
+            flex: 1;
+            max-width: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+        .owner-photo:hover {
+            transform: scale(1.05);
+        }
+        .owner-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Sección "Sobre Mí" */
+        .about-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-family: 'Dancing Script', cursive;
+        }
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin: 30px 0;
+            color: var(--accent);
+        }
+        /* Pilares Dinámicos */
+        .pillars-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .pillar-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: all 0.5s ease;
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        .pillar-card.visible {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary);
+        }
+        .pillar-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            transition: transform 0.5s ease;
+        }
+        .pillar-card:hover i {
+            transform: scale(1.2);
+        }
+        .pillar-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        /* Formulario de contacto */
+        .contact-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--card-border);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .btn-submit {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.4);
+        }
+        /* Logros y Reconocimientos */
+        .achievements-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .achievement-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: all 0.5s ease;
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        .achievement-card.visible {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .achievement-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .achievement-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        /* Eventos y Talleres */
+        .events-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .event-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: all 0.5s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        .event-card.visible {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary);
+        }
+        .event-date {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .event-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        /* Redes sociales */
+        .social-section {
+            padding: 50px 0;
+            text-align: center;
+        }
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .social-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px 20px;
+            border: 1px solid var(--card-border);
+            transition: all 0.5s ease;
+            text-align: center;
+            min-width: 200px;
+        }
+        .social-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary);
+        }
+        .social-item i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        .social-item h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        /* Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+        }
+        .chatbot i {
+            margin-right: 10px;
+        }
+        .chat-window {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--dark);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+        .chat-window.active {
+            display: block;
+        }
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .chat-header h4 {
+            color: var(--primary);
+        }
+        .chat-close {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        /* Animaciones */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-menu > li {
+                margin: 0 10px 10px;
+            }
+            .hero {
+                padding-top: 150px;
+                height: auto;
+            }
+            .chat-window {
+                width: 90%;
+                left: 5%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="https://via.placeholder.com/50x50/0056b3/ffffff?text=ADNA" alt="Logo ADNA" class="logo-img">
+                <a href="index.html" class="logo-text">ADNA</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                        <li><a href="seguros.html">Seguros</a></li>
+                    </ul>
+                </li>
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <li>
+                    <a href="#">Cuentas Registradas <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="cuentas/ver-cuentas.html">Ver Cuentas</a></li>
+                        <li><a href="cuentas/cuenta-nueva.html">Cuenta Nueva</a></li>
+                    </ul>
+                </li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Hablemos</h1>
+                    <p>Como dueña de ADNA Bank, estoy aquí para escucharte. Juntos podemos encontrar la solución financiera que mejor se adapte a tus necesidades y sueños.</p>
+                </div>
+                <div class="owner-photo">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Jenifer Adriana Padilla Pastrana - Dueña de ADNA Bank">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección "Sobre Mí" -->
+    <section class="about-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--secondary); font-family: 'Dancing Script', cursive;">Conoce a la dueña</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Jenifer Adriana Padilla Pastrana</h2>
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                        Soy <strong>Jenifer Adriana Padilla Pastrana</strong>, fundadora y directora de ADNA Bank. Originaria de <strong>San Francisco de la Paz, Olancho</strong>, donde aprendí que el verdadero éxito se mide por el impacto que generas en tu comunidad.
+                    </p>
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                        Actualmente estudio en el <strong>Instituto Polivalente San Francisco de la Paz</strong>, donde combino mi formación académica con mi pasión por las finanzas inclusivas. ADNA Bank nació de mi deseo de crear un espacio donde la tecnología y el trato humano se unan para empoderar a los hondureños, especialmente a los emprendedores y familias de Olancho.
+                    </p>
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                        Mi visión es clara: <strong>un banco que no solo maneje dinero, sino que transforme vidas</strong>. Porque en ADNA Bank, cada cliente es parte de nuestra familia, y cada solución financiera está diseñada para ayudarte a crecer.
+                    </p>
+                    <div class="signature">Jenifer Adriana</div>
+                    <p style="font-style: italic; color: var(--accent);">"El dinero es una herramienta para servir, no para dominar."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares Dinámicos -->
+    <section class="pillars-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--secondary);">Mis Pilares</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">
+                Estos son los valores que guían cada decisión en ADNA Bank. Porque no solo queremos ser tu banco, sino tu aliado en el crecimiento.
+            </p>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <i class="fas fa-university"></i>
+                    <h3>Innovación con Propósito</h3>
+                    <p>Llevamos tecnología financiera de vanguardia a Olancho, pero siempre con un enfoque humano y cercano. Porque la innovación debe servir a las personas, no al revés.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Compromiso Social</h3>
+                    <p>Reinvertimos en la comunidad a través de becas, talleres de educación financiera y apoyo a emprendedores locales. Porque el éxito de Olancho es nuestro éxito.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Sostenibilidad</h3>
+                    <p>Apoyamos proyectos que cuiden el medio ambiente y fortalezcan la economía local, desde la agricultura hasta el comercio. Porque un futuro próspero debe ser sostenible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--secondary);">Escríbeme directamente</h2>
+            <form class="contact-form" id="contactForm" action="https://api.whatsapp.com/send" method="GET" target="_blank">
+                <input type="hidden" name="phone" value="50487609277">
+                <div class="form-group">
+                    <label for="name">Nombre Completo*</label>
+                    <input type="text" id="name" name="text" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico*</label>
+                    <input type="email" id="email" name="text" required placeholder="tucorreo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono*</label>
+                    <input type="tel" id="phone" name="text" required placeholder="Ej: 504 9876-5432">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Asunto*</label>
+                    <select id="subject" name="text" required>
+                        <option value="" disabled selected>Selecciona un motivo</option>
+                        <option value="Abrir cuenta">Abrir una cuenta</option>
+                        <option value="Préstamo">Solicitar préstamo</option>
+                        <option value="Tarjeta">Información sobre tarjetas</option>
+                        <option value="Asesoría">Asesoría personalizada</option>
+                        <option value="Beca">Información sobre becas</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje*</label>
+                    <textarea id="message" name="text" required placeholder="Hola Jenifer, me gustaría saber sobre..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar a WhatsApp</button>
+                <div id="formResponse" style="margin-top: 20px; text-align: center; font-weight: 600; min-height: 20px;"></div>
+            </form>
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 0.9rem; color: var(--gray);">
+                    También puedes contactarme directamente por:
+                </p>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px; flex-wrap: wrap;">
+                    <a href="https://wa.me/50487609277" target="_blank" style="color: var(--secondary); font-size: 1.2rem;">
+                        <i class="fab fa-whatsapp" style="margin-right: 5px;"></i> +504 8760-9277
+                    </a>
+                    <a href="https://www.instagram.com/adriana_pastrana542" target="_blank" style="color: var(--secondary); font-size: 1.2rem;">
+                        <i class="fab fa-instagram" style="margin-right: 5px;"></i> @adriana_pastrana542
+                    </a>
+                    <a href="mailto:jenifer@adnabank.com" style="color: var(--secondary); font-size: 1.2rem;">
+                        <i class="fas fa-envelope" style="margin-right: 5px;"></i> jenifer@adnabank.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logros y Reconocimientos -->
+    <section class="achievements-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--secondary);">Logros y Reconocimientos</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">
+                En ADNA Bank, cada logro es un paso más cerca de nuestra visión: <strong>transformar la banca en Honduras</strong> con innovación y corazón olanchano.
+            </p>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Premio a la Innovación 2024</h3>
+                    <p>Reconocidos por la Cámara de Comercio de Olancho como el banco más innovador en inclusión financiera.</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>50 Becas Otorgadas</h3>
+                    <p>En 2024, apoyamos a 50 estudiantes del Instituto Polivalente San Francisco de la Paz con becas académicas.</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-users"></i>
+                    <h3>+1,000 Emprendedores Apoyados</h3>
+                    <p>Más de mil pequeños negocios en Olancho han crecido con nuestros préstamos a tasas preferenciales.</p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Alianza por el Medio Ambiente</h3>
+                    <p>Programa "Olancho Verde" para financiar proyectos agrícolas sostenibles en la región.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eventos y Talleres -->
+    <section class="events-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--secondary);">Próximos Eventos y Talleres</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">
+                Únete a nuestros talleres gratuitos de educación financiera y eventos comunitarios. ¡Todos son bienvenidos!
+            </p>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">15 OCT 2025</div>
+                    <h3>Taller: "Cómo Administrar tu Dinero"</h3>
+                    <p>Aprende a ahorrar, invertir y planificar tu futuro financiero. Impartido por Jenifer Adriana.</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> Sucursal San Francisco de la Paz</p>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">22 OCT 2025</div>
+                    <h3>Charla: "Emprende con ADNA Bank"</h3>
+                    <p>Descubre cómo acceder a financiamiento para tu negocio y hacer crecer tus ideas.</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> Juticalpa, Olancho</p>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">29 OCT 2025</div>
+                    <h3>Feria de Emprendimiento</h3>
+                    <p>Exposición de negocios locales apoyados por ADNA Bank. ¡Ven a conocer sus productos!</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> Parque Central, San Francisco de la Paz</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociales -->
+    <section class="social-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--secondary);">Conéctate conmigo</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Sígueme en redes para estar al día con tips financieros, novedades de ADNA Bank y eventos en Olancho.
+            </p>
+            <div class="social-grid">
+                <div class="social-item">
+                    <i class="fab fa-tiktok"></i>
+                    <h3>TikTok</h3>
+                    <p>Contenido rápido y útil sobre finanzas.</p>
+                    <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank" class="btn" style="margin-top: 15px; display: inline-block;">@adrianapadilla56</a>
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>Fotos, historias y el día a día en ADNA Bank.</p>
+                    <a href="https://www.instagram.com/adriana_pastrana542" target="_blank" class="btn" style="margin-top: 15px; display: inline-block;">@adriana_pastrana542</a>
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-facebook-f"></i>
+                    <h3>Facebook</h3>
+                    <p>Noticias, eventos y atención a la comunidad.</p>
+                    <a href="https://www.facebook.com/jenifer.256433" target="_blank" class="btn" style="margin-top: 15px; display: inline-block;">Jenifer Adriana</a>
+                </div>
+                <div class="social-item">
+                    <i class="fab fa-youtube"></i>
+                    <h3>YouTube</h3>
+                    <p>Entrevistas y tutoriales financieros.</p>
+                    <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank" class="btn" style="margin-top: 15px; display: inline-block;">ADNA Bank</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot" id="chatbotButton">
+        <i class="fas fa-comments"></i>
+        <span>Chat</span>
+    </div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h4>Asistente de Jenifer</h4>
+            <button class="chat-close" onclick="closeChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <p><strong>Asistente:</strong> ¡Hola! Soy el asistente virtual de Jenifer Adriana. ¿En qué puedo ayudarte hoy?</p>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ej: ¿Cómo contacto a Jenifer?">
+            <button onclick="sendChatMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>ADNA Bank</h3>
+                    <p>Innovación financiera con alma olanchana. Fundado por Jenifer Adriana Padilla Pastrana.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="sucursales.html">Sucursales</a></li>
+                        <li><a href="servicios/ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="servicios/prestamos-personales.html">Préstamos</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +504 8760-9277</li>
+                        <li><i class="fas fa-envelope"></i> jenifer@adnabank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> San Francisco de la Paz, Olancho</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ADNA Bank. Diseñado con orgullo en Olancho, Honduras.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Animaciones al hacer scroll
+        function animateOnScroll() {
+            const pillars = document.querySelectorAll('.pillar-card');
+            const achievements = document.querySelectorAll('.achievement-card');
+            const events = document.querySelectorAll('.event-card');
+
+            const elements = [...pillars, ...achievements, ...events];
+
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+
+                if (elementPosition < screenPosition) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Formulario de contacto (envía a WhatsApp)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Construir el mensaje para WhatsApp
+            const whatsappMessage = `Hola Jenifer Adriana, soy ${name} (${email}, ${phone}).%0A%0A`
+                + `Asunto: ${subject}%0A%0A`
+                + `Mensaje: ${message}%0A%0A`
+                + `Enviado desde adnabank.com`;
+
+            // Redirigir a WhatsApp
+            const whatsappURL = `https://wa.me/50487609277?text=${whatsappMessage}`;
+            window.open(whatsappURL, '_blank');
+
+            // Mensaje de confirmación
+            const responseDiv = document.getElementById('formResponse');
+            responseDiv.innerHTML = '<p style="color: var(--success);">¡Mensaje enviado a WhatsApp! Jenifer Adriana responderá pronto.</p>';
+            form.reset();
+            setTimeout(() => {
+                responseDiv.innerHTML = '';
+            }, 5000);
+        });
+
+        // Chatbot
+        document.getElementById('chatbotButton').addEventListener('click', function() {
+            document.getElementById('chatWindow').classList.add('active');
+        });
+
+        function closeChat() {
+            document.getElementById('chatWindow').classList.remove('active');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim().toLowerCase();
+            if (message) {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML += `<p><strong>Tú:</strong> ${input.value}</p>`;
+                input.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                setTimeout(() => {
+                    let response = "Puedes contactar a Jenifer Adriana por <a href='https://wa.me/50487609277' target='_blank'>WhatsApp</a> o en sus redes sociales. ¿En qué más te ayudo?";
+
+                    // Respuestas sobre Jenifer
+                    if (message.includes("jenifer") || message.includes("adriana") || message.includes("dueña") || message.includes("fundadora")) {
+                        response = "Jenifer Adriana Padilla Pastrana es la fundadora de ADNA Bank. Originaria de San Francisco de la Paz, Olancho, combina sus estudios en el Instituto Polivalente con su pasión por las finanzas inclusivas. Puedes contactarla por:<br>"
+                            + "- <a href='https://wa.me/50487609277' target='_blank'>WhatsApp</a> (+504 8760-9277)<br>"
+                            + "- <a href='https://www.instagram.com/adriana_pastrana542' target='_blank'>Instagram</a> (@adriana_pastrana542)<br>"
+                            + "- Correo: jenifer@adnabank.com";
+                    }
+                    // Respuestas sobre contacto
+                    else if (message.includes("contacto") || message.includes("teléfono") || message.includes("correo") || message.includes("whatsapp")) {
+                        response = "Puedes contactar a Jenifer Adriana por:<br>"
+                            + "- <a href='https://wa.me/50487609277' target='_blank'>WhatsApp: +504 8760-9277</a><br>"
+                            + "- Instagram: <a href='https://www.instagram.com/adriana_pastrana542' target='_blank'>@adriana_pastrana542</a><br>"
+                            + "- Correo: jenifer@adnabank.com<br>"
+                            + "- O visita cualquier sucursal de ADNA Bank.";
+                    }
+                    // Respuestas sobre becas/apoyo social
+                    else if (message.includes("beca") || message.includes("apoyo") || message.includes("social") || message.includes("donación") || message.includes("estudiante")) {
+                        response = "ADNA Bank, bajo el liderazgo de Jenifer Adriana, ofrece:<br>"
+                            + "- <strong>Becas</strong> para estudiantes del Instituto Polivalente San Francisco de la Paz.<br>"
+                            + "- <strong>Programa 'Jóvenes Emprendedores'</strong>: financiamiento con tasas preferenciales.<br>"
+                            + "- <strong>Talleres de educación financiera</strong> gratuitos.<br>"
+                            + "En 2024, donamos L. 500,000 a proyectos sociales en Olancho. ¡Pregunta en cualquier sucursal!";
+                    }
+                    // Respuestas sobre el banco
+                    else if (message.includes("banco") || message.includes("adna") || message.includes("servicio") || message.includes("cuenta")) {
+                        response = "ADNA Bank es un banco con alma olanchana, fundado por Jenifer Adriana. Ofrecemos:<br>"
+                            + "- Cuentas de ahorro y corriente sin comisiones ocultas.<br>"
+                            + "- Préstamos con tasas justas para emprendedores y agricultores.<br>"
+                            + "- Asesoría personalizada en todas nuestras sucursales.<br>"
+                            + "Visita <a href='sucursales.html'>nuestras sucursales</a> o contáctanos por <a href='https://wa.me/50487609277' target='_blank'>WhatsApp</a>.";
+                    }
+                    // Respuestas sobre eventos/talleres
+                    else if (message.includes("evento") || message.includes("taller") || message.includes("charla") || message.includes("feria")) {
+                        response = "Próximos eventos en ADNA Bank:<br>"
+                            + "- <strong>15 OCT 2025</strong>: Taller 'Cómo Administrar tu Dinero' en San Francisco de la Paz.<br>"
+                            + "- <strong>22 OCT 2025</strong>: Charla 'Emprende con ADNA Bank' en Juticalpa.<br>"
+                            + "- <strong>29 OCT 2025</strong>: Feria de Emprendimiento en el Parque Central.<br>"
+                            + "¡Todos son gratuitos y abiertos al público!";
+                    }
+                    // Respuestas genéricas
+                    else if (message.includes("hola") || message.includes("buenas") || message.includes("saludo")) {
+                        response = "¡Hola! Soy el asistente virtual de Jenifer Adriana. Puedo ayudarte con:<br>"
+                            + "- Información sobre cómo contactarla.<br>"
+                            + "- Detalles sobre becas y programas sociales.<br>"
+                            + "- Servicios de ADNA Bank.<br>"
+                            + "- Próximos eventos y talleres.<br>"
+                            + "¿En qué más te ayudo?";
+                    }
+                    // Si no entiende
+                    else {
+                        response = "No entendí tu pregunta. Intenta con algo como:<br>"
+                            + "- '¿Cómo contacto a Jenifer Adriana?'<br>"
+                            + "- '¿Qué becas ofrecen?'<br>"
+                            + "- '¿Cuáles son los próximos eventos?'<br>"
+                            + "O visita <a href='contacto.html'>nuestra página de contacto</a>.";
+                    }
+
+                    chatMessages.innerHTML += `<p><strong>Asistente:</strong> ${response}</p>`;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 500);
+            }
+        }
+
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            animateOnScroll();
+        });
+
+        // Inicializar animaciones
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>

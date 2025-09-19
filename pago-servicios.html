@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADNA Bank - Pago de Servicios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #ff6b6b;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #00c9a7;
+            --warning: #ffc107;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a4c, #121926);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            background: rgba(18, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(18, 25, 38, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(360deg);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Menú de navegación */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+
+        .submenu a {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Buscador */
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: white;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            width: 300px;
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+        }
+
+        /* Menú móvil */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section con Carrusel */
+        .services-hero {
+            position: relative;
+            height: 50vh;
+            overflow: hidden;
+            padding-top: 80px;
+            margin-bottom: 50px;
+        }
+
+        .hero-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+        }
+
+        .services-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .services-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, #ffffff, #a3b1ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.6);
+        }
+
+        /* Formulario de pago */
+        .payment-section {
+            padding: 60px 0;
+        }
+
+        .payment-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .payment-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .payment-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .payment-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .payment-step.active .step-number {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.4);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .payment-step.active .step-label {
+            opacity: 1;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .payment-form {
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .service-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-option:hover {
+            background: rgba(0, 86, 179, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .service-option input {
+            display: none;
+        }
+
+        .service-option input:checked + label {
+            color: var(--secondary);
+        }
+
+        .service-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .service-option input:checked + label i {
+            transform: scale(1.2);
+        }
+
+        .service-option label {
+            display: block;
+            cursor: pointer;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .payment-method {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .payment-method input {
+            display: none;
+        }
+
+        .payment-method label {
+            display: block;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method input:checked + label {
+            background: rgba(0, 86, 179, 0.2);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+
+        .payment-method label:hover {
+            background: rgba(0, 86, 179, 0.1);
+        }
+
+        .payment-method i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--secondary);
+        }
+
+        .card-details {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-preview {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto 30px;
+            perspective: 1000px;
+        }
+
+        .card-3d {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #003366, #0055a5);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-logo {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .card-logo img {
+            height: 30px;
+        }
+
+        .card-number {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-align: center;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-details-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        .card-chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .card-chip i {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .card-magnetic {
+            height: 30px;
+            background: #121926;
+            margin-top: 20px;
+        }
+
+        .card-signature {
+            height: 30px;
+            background: white;
+            margin: 10px 15px 0;
+            display: flex;
+            align-items: center;
+            padding-right: 8px;
+            justify-content: flex-end;
+            color: #121926;
+            font-style: italic;
+            font-size: 0.7rem;
+        }
+
+        .card-cvv {
+            align-self: flex-end;
+            margin: 8px 15px;
+            background: white;
+            color: #121926;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-top: 20px;
+        }
+
+        .confirmation-message {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .confirmation-message i {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .confirmation-message h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+
+        .confirmation-message p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background: rgba(18, 25, 38, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 100px 40px 40px;
+                transition: right 0.3s ease;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu > li {
+                margin: 0 0 20px 0;
+                width: 100%;
+            }
+
+            .submenu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: transparent;
+                padding: 10px 0 0 20px;
+                display: none;
+            }
+
+            .nav-menu > li:hover .submenu {
+                display: block;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .search-container {
+                margin: 20px 0 0 0;
+                width: 100%;
+            }
+
+            .search-container input {
+                width: 100%;
+            }
+
+            .search-container input:focus {
+                width: 100%;
+            }
+
+            .services-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .payment-steps {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .payment-step {
+                flex: none;
+                width: calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu > li {
+                margin: 0 10px 10px;
+            }
+            
+            .search-container {
+                margin: 15px 0 0;
+                width: 100%;
+            }
+            
+            .search-container input {
+                width: 100%;
+            }
+            
+            .services-hero {
+                height: auto;
+                padding: 120px 0 60px;
+            }
+            
+            .services-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-container {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .services-hero h1 {
+                font-size: 2rem;
+            }
+
+            .payment-container {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="C:\Users\Jenifer\Pictures\logoadna.jpg" alt="Logo ADNA" class="logo-img">
+                <a href="index.html" class="logo-text">ADNA</a>
+            </div>
+
+            <!-- Menú de navegación -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Inicio</a></li>
+                
+                <!-- Servicios con submenú -->
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="pago-servicios.html">Pago de Servicios</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Sucursales (sin submenú) -->
+                <li><a href="sucursales.html">Sucursales</a></li>
+                
+                 <!-- Menú modificado - versión simplificada -->
+<li>
+    <a href="cuenta-nueva.html">Crear Cuenta</a>
+</li>
+                </li>
+                
+                <li><a href="contacto.html">Contacto</a></li>
+                
+                <!-- Buscador -->
+                <li class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar...">
+                    <button id="searchButton"><i class="fas fa-search"></i></button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section con Carrusel -->
+    <section class="services-hero">
+        <!-- Slides del carrusel -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1511&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1604594849809-dfedbc827105?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1535320903710-d993d3d77d29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
+        
+        <!-- Contenido del hero -->
+        <div class="container">
+            <div class="services-hero-content">
+                <h1>Pago de Servicios</h1>
+                <p>Paga tus servicios básicos de forma rápida, segura y sin salir de casa</p>
+                <a href="#payment" class="btn">Pagar Ahora</a>
+            </div>
+        </div>
+        
+        <!-- Navegación del carrusel -->
+        <div class="hero-nav">
+            <div class="hero-dot active" data-slide="0"></div>
+            <div class="hero-dot" data-slide="1"></div>
+            <div class="hero-dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment">
+        <div class="container">
+            <div class="payment-container">
+                <div class="payment-steps">
+                    <div class="payment-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Servicio</div>
+                    </div>
+                    <div class="payment-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Datos</div>
+                    </div>
+                    <div class="payment-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Pago</div>
+                    </div>
+                    <div class="payment-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Confirmación</div>
+                    </div>
+                </div>
+
+                <!-- Paso 1: Selección de servicio -->
+                <form id="paymentForm1" class="payment-form active">
+                    <h2 class="form-title">¿Qué servicio deseas pagar?</h2>
+                    
+                    <div class="service-options">
+                        <div class="service-option">
+                            <input type="radio" name="service" id="electricidad" value="electricidad" checked>
+                            <label for="electricidad">
+                                <i class="fas fa-bolt"></i>
+                                Electricidad
+                            </label>
+                        </div>
+                        <div class="service-option">
+                            <input type="radio" name="service" id="agua" value="agua">
+                            <label for="agua">
+                                <i class="fas fa-tint"></i>
+                                Agua
+                            </label>
+                        </div>
+                        <div class="service-option">
+                            <input type="radio" name="service" id="gas" value="gas">
+                            <label for="gas">
+                                <i class="fas fa-fire"></i>
+                                Gas Natural
+                            </label>
+                        </div>
+                        <div class="service-option">
+                            <input type="radio" name="service" id="telefono" value="telefono">
+                            <label for="telefono">
+                                <i class="fas fa-phone"></i>
+                                Teléfono
+                            </label>
+                        </div>
+                        <div class="service-option">
+                            <input type="radio" name="service" id="internet" value="internet">
+                            <label for="internet">
+                                <i class="fas fa-wifi"></i>
+                                Internet
+                            </label>
+                        </div>
+                        <div class="service-option">
+                            <input type="radio" name="service" id="tv" value="tv">
+                            <label for="tv">
+                                <i class="fas fa-tv"></i>
+                                TV Cable
+                            </label>
+                        </div>
+                        <div class="service-option">
+                            <input type="radio" name="service" id="impuestos" value="impuestos">
+                            <label for="impuestos">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                Impuestos
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" disabled>Anterior</button>
+                        <button type="button" class="btn next-step" data-next="2">Siguiente</button>
+                    </div>
+                </form>
+
+                <!-- Paso 2: Datos del servicio -->
+                <form id="paymentForm2" class="payment-form">
+                    <h2 class="form-title">Ingresa los datos del servicio</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="provider">Empresa proveedora</label>
+                                <select id="provider" name="provider" required>
+                                    <option value="" disabled selected>Seleccione una opción</option>
+                                    <option value="empresa1">Empresa Eléctrica Nacional</option>
+                                    <option value="empresa2">Aguas de la Ciudad</option>
+                                    <option value="empresa3">Gas Natural S.A.</option>
+                                    <option value="empresa4">Telecomunicaciones Nacionales</option>
+                                    <option value="empresa5">Internet Rápido</option>
+                                    <option value="empresa6">TV Cable Premium</option>
+                                    <option value="empresa7">Municipalidad Local</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="accountNumber">Número de cuenta/cliente</label>
+                                <input type="text" id="accountNumber" name="accountNumber" placeholder="Ej: 123456789" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="amount">Monto a pagar ($)</label>
+                                <input type="number" id="amount" name="amount" min="1" step="0.01" placeholder="Ej: 150.50" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="dueDate">Fecha de vencimiento</label>
+                                <input type="date" id="dueDate" name="dueDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reference">Referencia (opcional)</label>
+                        <input type="text" id="reference" name="reference" placeholder="Ej: Factura #12345">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline prev-step" data-prev="1">Anterior</button>
+                        <button type="button" class="btn next-step" data-next="3">Siguiente</button>
+                    </div>
+                </form>
+
+                <!-- Paso 3: Método de pago -->
+                <form id="paymentForm3" class="payment-form">
+                    <h2 class="form-title">Selecciona tu método de pago</h2>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <input type="radio" name="paymentMethod" id="debito" value="debito" checked>
+                            <label for="debito">
+                                <i class="fas fa-credit-card"></i>
+                                Tarjeta Débito
+                            </label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" name="paymentMethod" id="credito" value="credito">
+                            <label for="credito">
+                                <i class="far fa-credit-card"></i>
+                                Tarjeta Crédito
+                            </label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" name="paymentMethod" id="cuenta" value="cuenta">
+                            <label for="cuenta">
+                                <i class="fas fa-university"></i>
+                                Desde Cuenta
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="card-details" id="cardDetails">
+                        <div class="card-preview">
+                            <div class="card-3d" id="card3d">
+                                <div class="card-front">
+                                    <div class="card-logo">
+                                        <img src="https://via.placeholder.com/80x30" alt="ADNA Bank">
+                                    </div>
+                                    <div class="card-number" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+                                    <div class="card-details-row">
+                                        <div class="card-holder">
+                                            <div class="card-label">TITULAR</div>
+                                            <div id="cardHolderDisplay">NOMBRE APELLIDO</div>
+                                        </div>
+                                        <div class="card-expiry">
+                                            <div class="card-label">VÁLIDA HASTA</div>
+                                            <div id="cardExpiryDisplay">••/••</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-magnetic"></div>
+                                    <div class="card-signature">
+                                        <div id="cardSignature">FIRMA</div>
+                                    </div>
+                                    <div class="card-cvv" id="cardCvvDisplay">•••</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="cardNumber">Número de tarjeta</label>
+                                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="cardHolder">Nombre del titular</label>
+                                    <input type="text" id="cardHolder" name="cardHolder" placeholder="Como aparece en la tarjeta" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="cardExpiry">Fecha de expiración</label>
+                                    <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/AA" maxlength="5" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="cardCvv">CVV</label>
+                                    <input type="text" id="cardCvv" name="cardCvv" placeholder="•••" maxlength="3" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="accountDetails" style="display: none;">
+                        <label for="account">Selecciona la cuenta a debitar</label>
+                        <select id="account" name="account">
+                            <option value="" disabled selected>Seleccione una cuenta</option>
+                            <option value="cuenta1">Cuenta Corriente •••• 4567 ($15,245.50)</option>
+                            <option value="cuenta2">Cuenta Ahorros •••• 8910 ($8,750.20)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico para recibir comprobante</label>
+                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline prev-step" data-prev="2">Anterior</button>
+                        <button type="button" class="btn next-step" data-next="4">Continuar</button>
+                    </div>
+                </form>
+
+                <!-- Paso 4: Resumen y confirmación -->
+                <form id="paymentForm4" class="payment-form">
+                    <h2 class="form-title">Resumen del pago</h2>
+                    
+                    <div class="summary-item">
+                        <span>Servicio:</span>
+                        <span id="summary-service">Electricidad</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Empresa:</span>
+                        <span id="summary-provider">Empresa Eléctrica Nacional</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Número de cuenta:</span>
+                        <span id="summary-account">123456789</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Referencia:</span>
+                        <span id="summary-reference">Factura #12345</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Fecha de vencimiento:</span>
+                        <span id="summary-dueDate">15/05/2023</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Método de pago:</span>
+                        <span id="summary-method">Tarjeta Débito •••• 4567</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Fecha de pago:</span>
+                        <span id="summary-date">10/05/2023</span>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span>Total a pagar:</span>
+                        <span id="summary-amount">$150.50</span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">Acepto los <a href="#" style="color: var(--secondary);">términos y condiciones</a> del servicio</label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline prev-step" data-prev="3">Anterior</button>
+                        <button type="button" class="btn" id="confirmPayment">Confirmar Pago</button>
+                    </div>
+                </form>
+
+                <!-- Paso 5: Confirmación final -->
+                <div id="paymentConfirmation" class="payment-form">
+                    <div class="confirmation-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>¡Pago realizado con éxito!</h2>
+                        <p>Tu pago ha sido procesado correctamente. Hemos enviado un comprobante a tu correo electrónico.</p>
+                        <div class="summary-item">
+                            <span>Número de transacción:</span>
+                            <span>ADNA-789456123</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Fecha y hora:</span>
+                            <span id="confirmation-date">10/05/2023 14:30</span>
+                        </div>
+                        <a href="pago-servicios.html" class="btn">Realizar otro pago</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>ADNA Bank</h3>
+                    <p>Innovación financiera diseñada especialmente para ti. Tu éxito es nuestro compromiso.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjetas de Crédito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Soporte en Línea</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Descargar Apps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 504-8760-9277</li>
+                        <li><i class="fas fa-envelope"></i> contacto@adnabank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. San Francisco de la Paz</li>
+                        <li><i class="fas fa-clock"></i> Lunes a Viernes 8am - 6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ADNA Bank. Todos los derechos reservados. Diseñado con pasión para Adriana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Scroll header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Carrusel del hero
+        let currentHeroSlide = 0;
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        const totalHeroSlides = heroSlides.length;
+
+        function showHeroSlide(index) {
+            heroSlides.forEach(slide => slide.classList.remove('active'));
+            heroDots.forEach(dot => dot.classList.remove('active'));
+            
+            heroSlides[index].classList.add('active');
+            heroDots[index].classList.add('active');
+            
+            currentHeroSlide = index;
+        }
+
+        heroDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showHeroSlide(index));
+        });
+
+        // Autoavance del carrusel del hero
+        let heroSlideInterval = setInterval(() => {
+            currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
+            showHeroSlide(currentHeroSlide);
+        }, 5000);
+
+        // Pausar autoavance al interactuar
+        const heroSection = document.querySelector('.services-hero');
+        heroSection.addEventListener('mouseenter', () => clearInterval(heroSlideInterval));
+        heroSection.addEventListener('mouseleave', () => {
+            heroSlideInterval = setInterval(() => {
+                currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
+                showHeroSlide(currentHeroSlide);
+            }, 5000);
+        });
+
+        // Formulario de pago por pasos
+        const steps = document.querySelectorAll('.payment-step');
+        const forms = document.querySelectorAll('.payment-form');
+        const nextButtons = document.querySelectorAll('.next-step');
+        const prevButtons = document.querySelectorAll('.prev-step');
+        const confirmButton = document.getElementById('confirmPayment');
+        const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+        const cardDetails = document.getElementById('cardDetails');
+        const accountDetails = document.getElementById('accountDetails');
+        const card3d = document.getElementById('card3d');
+
+        // Cambiar entre pasos
+        nextButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const currentStep = e.target.closest('.payment-form').id.replace('paymentForm', '');
+                const nextStep = e.target.getAttribute('data-next');
+                
+                // Validar formulario antes de avanzar
+                const currentForm = document.getElementById(`paymentForm${currentStep}`);
+                if (!currentForm.checkValidity()) {
+                    currentForm.reportValidity();
+                    return;
+                }
+                
+                // Actualizar resumen en el paso 4
+                if (nextStep === '4') {
+                    updateSummary();
+                }
+                
+                changeStep(currentStep, nextStep);
+            });
+        });
+
+        prevButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const currentStep = e.target.closest('.payment-form').id.replace('paymentForm', '');
+                const prevStep = e.target.getAttribute('data-prev');
+                changeStep(currentStep, prevStep);
+            });
+        });
+
+        function changeStep(current, next) {
+            // Ocultar formulario actual
+            document.getElementById(`paymentForm${current}`).classList.remove('active');
+            document.querySelector(`.payment-step[data-step="${current}"]`).classList.remove('active');
+            
+            // Mostrar siguiente formulario
+            if (next === '5') {
+                document.getElementById('paymentConfirmation').classList.add('active');
+                document.querySelector(`.payment-step[data-step="4"]`).classList.add('active');
+                
+                // Mostrar fecha y hora actual en la confirmación
+                const now = new Date();
+                document.getElementById('confirmation-date').textContent = 
+                    `${now.toLocaleDateString()} ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+            } else {
+                document.getElementById(`paymentForm${next}`).classList.add('active');
+                document.querySelector(`.payment-step[data-step="${next}"]`).classList.add('active');
+            }
+        }
+
+        // Mostrar/ocultar detalles según método de pago
+        paymentMethods.forEach(method => {
+            method.addEventListener('change', (e) => {
+                if (e.target.value === 'cuenta') {
+                    cardDetails.style.display = 'none';
+                    accountDetails.style.display = 'block';
+                } else {
+                    cardDetails.style.display = 'block';
+                    accountDetails.style.display = 'none';
+                }
+            });
+        });
+
+        // Actualizar resumen del pago
+        function updateSummary() {
+            const service = document.querySelector('input[name="service"]:checked').nextElementSibling.textContent.trim();
+            const provider = document.getElementById('provider').options[document.getElementById('provider').selectedIndex].text;
+            const accountNumber = document.getElementById('accountNumber').value;
+            const reference = document.getElementById('reference').value || 'N/A';
+            const amount = document.getElementById('amount').value;
+            const dueDate = formatDate(document.getElementById('dueDate').value);
+            const paymentDate = formatDate(new Date().toISOString().split('T')[0]);
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            let methodText = '';
+            
+            if (paymentMethod === 'cuenta') {
+                methodText = `Desde Cuenta •••• ${document.getElementById('account').value === 'cuenta1' ? '4567' : '8910'}`;
+            } else {
+                const cardType = paymentMethod === 'debito' ? 'Tarjeta Débito' : 'Tarjeta Crédito';
+                const cardNumber = document.getElementById('cardNumber').value.slice(-4);
+                methodText = `${cardType} •••• ${cardNumber}`;
+            }
+            
+            document.getElementById('summary-service').textContent = service;
+            document.getElementById('summary-provider').textContent = provider;
+            document.getElementById('summary-account').textContent = accountNumber;
+            document.getElementById('summary-reference').textContent = reference;
+            document.getElementById('summary-amount').textContent = `$${parseFloat(amount).toFixed(2)}`;
+            document.getElementById('summary-dueDate').textContent = dueDate;
+            document.getElementById('summary-date').textContent = paymentDate;
+            document.getElementById('summary-method').textContent = methodText;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES');
+        }
+
+        // Confirmar pago
+        confirmButton.addEventListener('click', () => {
+            changeStep('4', '5');
+        });
+
+        // Efecto 3D de la tarjeta
+        card3d.addEventListener('click', () => {
+            card3d.classList.toggle('flipped');
+        });
+
+        // Actualizar datos de la tarjeta en tiempo real
+        document.getElementById('cardNumber').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '');
+            if (value.length > 0) {
+                value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+            }
+            e.target.value = value;
+            document.getElementById('cardNumberDisplay').textContent = value || '•••• •••• •••• ••••';
+        });
+
+        document.getElementById('cardHolder').addEventListener('input', (e) => {
+            document.getElementById('cardHolderDisplay').textContent = e.target.value.toUpperCase() || 'NOMBRE APELLIDO';
+        });
+
+        document.getElementById('cardExpiry').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+            document.getElementById('cardExpiryDisplay').textContent = value || '••/••';
+        });
+
+        document.getElementById('cardCvv').addEventListener('input', (e) => {
+            document.getElementById('cardCvvDisplay').textContent = e.target.value ? '•'.repeat(e.target.value.length) : '•••';
+            if (e.target.value.length === 3) {
+                card3d.classList.add('flipped');
+                setTimeout(() => {
+                    card3d.classList.remove('flipped');
+                }, 2000);
+            }
+        });
+
+        // Inicializar fecha de vencimiento con fecha actual + 7 días
+        const today = new Date();
+        const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+        document.getElementById('dueDate').valueAsDate = nextWeek;
+
+        // Buscador
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            
+            if (!searchTerm) return;
+            
+            // Primero busca en la página actual
+            const pageContent = document.body.textContent.toLowerCase();
+            if (pageContent.includes(searchTerm)) {
+                // Quitar resaltados anteriores
+                const oldHighlights = document.querySelectorAll('.highlight');
+                oldHighlights.forEach(el => {
+                    const parent = el.parentNode;
+                    parent.replaceChild(document.createTextNode(el.textContent), el);
+                    parent.normalize();
+                });
+                
+                // Resaltar el texto encontrado
+                const regex = new RegExp(searchTerm, 'gi');
+                document.body.innerHTML = document.body.innerHTML.replace(
+                    regex, 
+                    match => `<span class="highlight">${match}</span>`
+                );
+                
+                // Desplazarse al primer resultado
+                const firstMatch = document.querySelector('.highlight');
+                if (firstMatch) {
+                    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Animación de atención
+                    firstMatch.style.animation = 'pulse 1s 3';
+                    setTimeout(() => {
+                        firstMatch.style.animation = '';
+                    }, 3000);
+                }
+            } else {
+                // Si no encuentra en la página, buscar en internet
+                const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerm + ' site:adnabank.com')}`;
+                window.open(searchUrl, '_blank');
+            }
+        });
+
+        // Permitir búsqueda al presionar Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchButton').click();
+            }
+        });
+
+        // Iniciar carrusel del hero
+        showHeroSlide(0);
+    </script>
+</body>
+</html>

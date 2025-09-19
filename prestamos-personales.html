@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos Personales - ADNA Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #121926;
+            --secondary: #00a8e8;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --accent: #6c757d;
+            --bg-dark: #0f1929;
+            --bg-light: #1a2a4c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header - NUEVO MENÚ */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Nuevo estilo para el menú */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+        
+        .submenu a {
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+        
+        /* Buscador */
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: white;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-container input:focus {
+            width: 300px;
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .search-container button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 168, 232, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(18, 25, 38, 0.9), rgba(26, 42, 76, 0.9)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover, .btn-outline:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        .element-1 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .element-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+        
+        .element-3 {
+            width: 80px;
+            height: 80px;
+            top: 30%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+        
+        .element-4 {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 6s;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--secondary);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 86, 179, 0.15);
+        }
+        
+        .feature-card:hover::before {
+            height: 100%;
+        }
+        
+        .feature-card:hover .feature-icon {
+            color: white;
+        }
+        
+        .feature-card:hover h3, .feature-card:hover p {
+            color: white;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card p {
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        /* Calculator Section */
+        .calculator {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-light));
+        }
+        
+        .calculator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .calculator-content {
+            flex: 1;
+            min-width: 300px;
+            color: white;
+        }
+        
+        .calculator-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .calculator-content p {
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .calculator-form {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.2);
+        }
+        
+        .range-slider {
+            width: 100%;
+            margin-top: 10px;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: white;
+        }
+        
+        .range-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .calculator-result {
+            background: var(--secondary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .result-item {
+            margin-bottom: 15px;
+        }
+        
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* Video Section */
+        .video-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .video-container:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .video-container:hover .play-btn {
+            transform: scale(1.1);
+            background: white;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--bg-light));
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, white, #e0f7fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .testimonial-slider {
+            margin-top: 50px;
+            position: relative;
+        }
+        
+        .testimonial-slide {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin: 0 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 86, 179, 0.1);
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--secondary);
+        }
+        
+        .testimonial-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-quote::before, .testimonial-quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--secondary);
+            opacity: 0.3;
+        }
+        
+        .testimonial-quote::before {
+            position: absolute;
+            top: -15px;
+            left: -10px;
+        }
+        
+        .testimonial-quote::after {
+            position: absolute;
+            bottom: -25px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+        
+        /* Custom Slick Dots */
+        .slick-dots {
+            bottom: -40px;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .slick-dots li {
+            margin: 0 5px;
+        }
+        
+        .slick-dots li button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            font-size: 0;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slick-dots li.slick-active button {
+            background: var(--secondary);
+            transform: scale(1.2);
+        }
+        
+        /* Custom Slick Arrows */
+        .slick-prev, .slick-next {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            z-index: 1;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slick-prev:hover, .slick-next:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .slick-prev {
+            left: -50px;
+        }
+        
+        .slick-next {
+            right: -50px;
+        }
+        
+        .slick-prev::before, .slick-next::before {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+        
+        .slick-prev::before {
+            content: '\f053';
+        }
+        
+        .slick-next::before {
+            content: '\f054';
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7fa, #e4e9f2);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: var(--secondary);
+        }
+        
+        .faq-question i {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--bg-light));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn-cta {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+        
+        .animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .calculator-container {
+                flex-direction: column;
+            }
+            
+            .slick-prev {
+                left: -20px;
+            }
+            
+            .slick-next {
+                right: -20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .search-container {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .video-container iframe {
+                height: 300px;
+            }
+            
+            .slick-prev, .slick-next {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+</head>
+<body>
+    <!-- Header - NUEVO MENÚ -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                ADNA Bank
+            </div>
+            
+            <!-- Nuevo Menú de navegación -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                
+                <!-- Servicios con submenú -->
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorros.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="pago-servicios.html">Pago de Servicios</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Sucursales (sin submenú) -->
+                <li><a href="sucursales.html">Sucursales</a></li>
+                
+                 <!-- Menú modificado - versión simplificada -->
+<li>
+    <a href="cuenta-nueva.html">Crear Cuenta</a>
+</li>
+                </li>
+                
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+
+            <!-- Buscador -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-elements">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+            <div class="floating-element element-4"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Préstamos Personales a tu Medida</h1>
+                <p>Obtén el dinero que necesitas con las mejores condiciones del mercado. Tasas competitivas, plazos flexibles y aprobación rápida.</p>
+                <div class="hero-btns">
+                    <a href="#calculator" class="btn-primary">Simular Préstamo</a>
+                    <a href="#" class="btn-outline">Ver Requisitos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Beneficios Exclusivos</h2>
+            <p class="section-subtitle">Descubre por qué nuestros clientes eligen ADNA Bank para sus préstamos personales</p>
+            
+            <div class="features-grid">
+                <div class="feature-card animate">
+                    <i class="fas fa-bolt feature-icon"></i>
+                    <h3>Aprobación Rápida</h3>
+                    <p>Respuesta en menos de 24 horas y desembolso en 48 horas hábiles una vez aprobado tu préstamo.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <i class="fas fa-percent feature-icon"></i>
+                    <h3>Tasas Competitivas</h3>
+                    <p>Desde 8.9% TEA, las tasas más bajas del mercado para préstamos personales.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <i class="fas fa-calendar-alt feature-icon"></i>
+                    <h3>Plazos Flexibles</h3>
+                    <p>Elige plazos desde 12 hasta 60 meses para pagar tu préstamo con comodidad.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <i class="fas fa-hand-holding-usd feature-icon"></i>
+                    <h3>Sin Garantías</h3>
+                    <p>Préstamos desde L.10,000 hasta L.500,000 sin necesidad de garantías hipotecarias.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <i class="fas fa-user-shield feature-icon"></i>
+                    <h3>Seguro Gratuito</h3>
+                    <p>Protección de desgravamen incluida sin costo adicional durante todo el plazo del préstamo.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <i class="fas fa-clock feature-icon"></i>
+                    <h3>Pagos Automáticos</h3>
+                    <p>Programa pagos automáticos desde tu cuenta ADNA y olvídate de fechas de vencimiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator" id="calculator">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Simulador de Préstamos</h2>
+            <p class="section-subtitle" style="color: white;">Calcula tu cuota mensual en segundos y descubre el plan perfecto para ti</p>
+            
+            <div class="calculator-container">
+                <div class="calculator-content animate">
+                    <h3>Encuentra tu préstamo ideal</h3>
+                    <p>Nuestro simulador te permite ajustar el monto y plazo del préstamo para encontrar la cuota mensual que mejor se adapte a tu presupuesto.</p>
+                    <p>Simplemente desliza los controles para ver cómo cambian tus pagos mensuales y el costo total del préstamo.</p>
+                    <div class="feature-card" style="margin-top: 30px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <i class="fas fa-lightbulb" style="color: var(--secondary);"></i>
+                        <h4 style="color: white;">¿Sabías que?</h4>
+                        <p style="color: rgba(255, 255, 255, 0.8);">El 78% de nuestros clientes obtienen tasas preferenciales por ser clientes ADNA con historial crediticio positivo.</p>
+                    </div>
+                </div>
+                
+                <div class="calculator-form animate">
+                    <div class="form-group">
+                        <label for="amount">Monto del préstamo (L.)</label>
+                        <input type="range" id="amount" class="range-slider" min="10000" max="500000" step="5000" value="100000">
+                        <div class="range-values">
+                            <span>L.10,000</span>
+                            <span>L.500,000</span>
+                        </div>
+                        <input type="number" id="amount-value" class="form-control" value="100000" min="10000" max="500000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="term">Plazo (meses)</label>
+                        <input type="range" id="term" class="range-slider" min="12" max="60" step="1" value="24">
+                        <div class="range-values">
+                            <span>12 meses</span>
+                            <span>60 meses</span>
+                        </div>
+                        <input type="number" id="term-value" class="form-control" value="24" min="12" max="60">
+                    </div>
+                    
+                    <div class="calculator-result">
+                        <div class="result-item">
+                            <div class="result-label">Cuota mensual estimada</div>
+                            <div class="result-value" id="monthly-payment">L.4,567</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Tasa de interés anual</div>
+                            <div class="result-value">8.9% - 15%</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Total a pagar</div>
+                            <div class="result-value" id="total-payment">L.109,608</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+  <!-- Video Section -->
+<section class="video-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">¿Cómo funcionan nuestros préstamos?</h2>
+            <p class="section-subtitle">Mira este video explicativo y descubre lo fácil que es obtener tu préstamo con ADNA Bank</p>
+        </div>
+        
+        <div class="video-container animate">
+            <!-- URL en formato embed -->
+            <iframe id="videoFrame" width="560" height="315" 
+                src="https://www.youtube.com/embed/3TVWGkPhEI0" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+
+            <div class="video-overlay" id="videoOverlay">
+                <div class="play-btn">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.getElementById("videoOverlay").addEventListener("click", function() {
+        let iframe = document.getElementById("videoFrame");
+        
+        // agrega autoplay al video
+        iframe.src += "?autoplay=1";
+        
+        // oculta el overlay
+        this.style.display = "none";
+    });
+</script>
+
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">Nuestros Números Hablan</h2>
+                <p class="section-subtitle" style="color: white;">Miles de hondureños han confiado en nosotros para hacer realidad sus proyectos</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card animate">
+                    <div class="stat-number" data-count="12500">0</div>
+                    <div class="stat-label">Préstamos aprobados</div>
+                </div>
+                
+                <div class="stat-card animate">
+                    <div class="stat-number" data-count="95">0</div>
+                    <div class="stat-label">% de satisfacción</div>
+                </div>
+                
+                <div class="stat-card animate">
+                    <div class="stat-number" data-count="350">0</div>
+                    <div class="stat-label">Millones desembolsados</div>
+                </div>
+                
+                <div class="stat-card animate">
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-label">Horas de aprobación</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Historias de Éxito</h2>
+                <p class="section-subtitle">Lo que dicen nuestros clientes sobre nuestros préstamos personales</p>
+            </div>
+            
+            <div class="testimonial-slider animate">
+                <div class="testimonial-slide">
+                    <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Cliente satisfecho" class="testimonial-avatar">
+                    <p class="testimonial-quote">Gracias al préstamo de ADNA pude ampliar mi negocio de repostería. El proceso fue tan sencillo que en 2 días ya tenía el dinero en mi cuenta.</p>
+                    <h4 class="testimonial-author">María Fernández</h4>
+                    <p class="testimonial-role">Dueña de negocio</p>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Cliente satisfecho" class="testimonial-avatar">
+                    <p class="testimonial-quote">Necesitaba un préstamo para la universidad de mi hija y ADNA me ofreció las mejores condiciones. Las cuotas se ajustan perfectamente a mi presupuesto.</p>
+                    <h4 class="testimonial-author">Carlos Martínez</h4>
+                    <p class="testimonial-role">Padre de familia</p>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Cliente satisfecho" class="testimonial-avatar">
+                    <p class="testimonial-quote">Solicité un préstamo para remodelar mi casa y quedé impresionada con la rapidez del servicio. Lo recomiendo 100% a quienes necesiten financiamiento.</p>
+                    <h4 class="testimonial-author">Ana Rodríguez</h4>
+                    <p class="testimonial-role">Arquitecta</p>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Cliente satisfecho" class="testimonial-avatar">
+                    <p class="testimonial-quote">Como emprendedor, necesitaba capital de trabajo rápido. ADNA me aprobó el préstamo en horas y con una tasa mucho mejor que otros bancos.</p>
+                    <h4 class="testimonial-author">José López</h4>
+                    <p class="testimonial-role">Emprendedor</p>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Cliente satisfecho" class="testimonial-avatar">
+                    <p class="testimonial-quote">Con el préstamo personal de ADNA pude consolidar mis deudas y ahora pago menos intereses. El asesor fue muy claro en explicarme todo.</p>
+                    <h4 class="testimonial-author">Laura García</h4>
+                    <p class="testimonial-role">Contadora</p>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Cliente satisfecho" class="testimonial-avatar">
+                    <p class="testimonial-quote">El proceso digital fue increíblemente fácil. Desde mi celular solicité el préstamo y en menos de un día me lo aprobaron. ¡Excelente servicio!</p>
+                    <h4 class="testimonial-author">Juan Pérez</h4>
+                    <p class="testimonial-role">Ingeniero</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <p class="section-subtitle">Resolvemos tus dudas sobre nuestros préstamos personales</p>
+            
+            <div class="faq-container">
+                <div class="faq-item animate">
+                    <div class="faq-question">
+                        <span>¿Qué documentos necesito para solicitar un préstamo personal?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Para solicitar un préstamo personal en ADNA Bank necesitas: identificación oficial vigente, comprobante de ingresos (últimos 3 meses), comprobante de domicilio no mayor a 3 meses y referencias personales. Si eres cliente ADNA, el proceso es más sencillo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate">
+                    <div class="faq-question">
+                        <span>¿Cuál es el monto mínimo y máximo que puedo solicitar?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ofrecemos préstamos desde L.10,000 hasta L.500,000. El monto aprobado dependerá de tu capacidad de pago, historial crediticio y perfil financiero.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate">
+                    <div class="faq-question">
+                        <span>¿Cuánto tiempo tarda la aprobación del préstamo?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nuestro proceso de aprobación es rápido. En la mayoría de casos damos respuesta en menos de 24 horas hábiles. Una vez aprobado, el desembolso se realiza en un máximo de 48 horas hábiles.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate">
+                    <div class="faq-question">
+                        <span>¿Puedo pagar mi préstamo antes del plazo acordado?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, en ADNA Bank permitimos el pago anticipado sin penalizaciones. Incluso puedes hacer abonos extraordinarios para reducir el plazo o el monto de tus cuotas mensuales.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate">
+                    <div class="faq-question">
+                        <span>¿Qué pasa si tengo un retraso en el pago de mi cuota?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>En caso de retraso, aplicamos una mora calculada sobre los días de atraso. Te recomendamos comunicarte con nosotros si anticipas dificultades para pagar, ya que podemos ofrecerte opciones como reestructuración del préstamo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="animate">¿Listo para hacer realidad tu proyecto?</h2>
+                <p class="animate">Solicita tu préstamo personal hoy mismo y recibe una respuesta en menos de 24 horas. Sin complicaciones, sin papeleos innecesarios.</p>
+                <a href="prestamos-hipotecarios.html" class="btn-cta animate">Solicitar Préstamo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-university"></i>
+                        ADNA Bank
+                    </div>
+                    <p>Somos el banco líder en Honduras, comprometido con el desarrollo financiero de nuestros clientes a través de soluciones innovadoras y servicio excepcional.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="ahorros.html">Cuentas de Ahorro</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="tarjetas.html">Tarjetas de Crédito</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="historia.html">Nuestra Historia</a></li>
+                        <li><a href="equipo.html">Equipo</a></li>
+                        <li><a href="trabajo.html">Trabaja con Nosotros</a></li>
+                        <li><a href="prensa.html">Prensa</a></li>
+                        <li><a href="sostenibilidad.html">Sostenibilidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> San Francisco de la Paz, Honduras</p>
+                    <p><i class="fas fa-phone-alt"></i> +504 8760-9277</p>
+                    <p><i class="fas fa-envelope"></i> info@adnabank.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 AM - 5:00 PM</p>
+                    <p><i class="fas fa-clock"></i> Sábados: 9:00 AM - 12:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 ADNA Bank. Todos los derechos reservados. | <a href="#">Términos y Condiciones</a> | <a href="#">Política de Privacidad</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script>
+        // Testimonial Slider
+        $(document).ready(function(){
+            $('.testimonial-slider').slick({
+                dots: true,
+                infinite: true,
+                speed: 300,
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 5000,
+                prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-chevron-left"></i></button>',
+                nextArrow: '<button type="button" class="slick-next"><i class="fas fa-chevron-right"></i></button>',
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Loan Calculator
+        const amountSlider = document.getElementById('amount');
+        const amountValue = document.getElementById('amount-value');
+        const termSlider = document.getElementById('term');
+        const termValue = document.getElementById('term-value');
+        const monthlyPayment = document.getElementById('monthly-payment');
+        const totalPayment = document.getElementById('total-payment');
+        
+        function calculateLoan() {
+            const amount = parseFloat(amountValue.value);
+            const term = parseInt(termValue.value);
+            
+            // Tasa de interés basada en el monto (ejemplo)
+            let interestRate;
+            if (amount <= 50000) {
+                interestRate = 0.12; // 12%
+            } else if (amount <= 200000) {
+                interestRate = 0.10; // 10%
+            } else {
+                interestRate = 0.089; // 8.9%
+            }
+            
+            // Cálculo de cuota mensual (fórmula simplificada)
+            const monthlyRate = interestRate / 12;
+            const payment = amount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+            const total = payment * term;
+            
+            monthlyPayment.textContent = 'L.' + payment.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            totalPayment.textContent = 'L.' + total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        
+        amountSlider.addEventListener('input', function() {
+            amountValue.value = this.value;
+            calculateLoan();
+        });
+        
+        amountValue.addEventListener('input', function() {
+            amountSlider.value = this.value;
+            calculateLoan();
+        });
+        
+        termSlider.addEventListener('input', function() {
+            termValue.value = this.value;
+            calculateLoan();
+        });
+        
+        termValue.addEventListener('input', function() {
+            termSlider.value = this.value;
+            calculateLoan();
+        });
+        
+        // Initialize calculator
+        calculateLoan();
+        
+        // Animate stats counter
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const suffix = stat.textContent.includes('%') ? '%' : '';
+                let count = 0;
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                
+                const updateCount = () => {
+                    count += increment;
+                    if (count < target) {
+                        stat.textContent = Math.floor(count) + suffix;
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        stat.textContent = target + suffix;
+                    }
+                };
+                
+                updateCount();
+            });
+        }
+        
+        // Scroll animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.animate');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementPosition < windowHeight - elementVisible) {
+                    element.classList.add('show');
+                }
+            });
+            
+            // Animate stats when visible
+            const statsSection = document.querySelector('.stats');
+            const statsPosition = statsSection.getBoundingClientRect().top;
+            
+            if (statsPosition < windowHeight - 100 && !statsSection.classList.contains('animated')) {
+                statsSection.classList.add('animated');
+                animateStats();
+            }
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>

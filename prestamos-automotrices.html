@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADNA Bank - Préstamos Automotrices</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #ff6b6b;
+            --dark: #121926;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #00c9a7;
+            --warning: #ffc107;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            background: rgba(18, 25, 38, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(18, 25, 38, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(360deg);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Menú de navegación */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu > li {
+            position: relative;
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-menu a i {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px 0;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-menu > li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu li {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submenu li:hover {
+            background: rgba(0, 86, 179, 0.2);
+        }
+
+        .submenu a {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Buscador */
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: white;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            width: 300px;
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .auto-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1494972308805-463bc619d34e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .auto-hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .auto-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, var(--light), #a3b1ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .auto-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.6);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, var(--warning), #ff9500);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-warning:hover {
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.6);
+        }
+
+        /* Sección de modelos destacados */
+        .featured-models {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .model-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary);
+        }
+
+        .model-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .model-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .model-card:hover .model-image img {
+            transform: scale(1.1);
+        }
+
+        .model-content {
+            padding: 25px;
+        }
+
+        .model-badge {
+            display: inline-block;
+            background: var(--warning);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .model-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .model-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .model-feature {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .model-feature i {
+            margin-right: 5px;
+            color: var(--secondary);
+        }
+
+        .model-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--success);
+        }
+
+        .model-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--light);
+        }
+
+        .model-financing {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* Sección de financiamiento */
+        .financing-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.1), rgba(0, 168, 232, 0.1));
+        }
+
+        .financing-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .financing-tab {
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .financing-tab.active {
+            background: rgba(0, 86, 179, 0.2);
+            border-bottom-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .financing-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .financing-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .financing-content.active {
+            display: block;
+        }
+
+        .financing-plan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .plan-feature i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+
+        .plan-feature-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+
+        .plan-feature-content p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Comparador de préstamos */
+        .comparison-section {
+            padding: 100px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th, 
+        .comparison-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table th {
+            background: rgba(0, 86, 179, 0.2);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(0, 86, 179, 0.1);
+        }
+
+        .comparison-feature {
+            font-weight: 500;
+        }
+
+        .comparison-value {
+            color: var(--light);
+        }
+
+        .comparison-check {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        .comparison-cross {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Sección de beneficios */
+        .benefits-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover::before {
+            height: 10px;
+        }
+
+        .benefit-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Sección de testimonios */
+        .testimonials-section {
+            padding: 100px 0;
+        }
+
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .testimonial-text::before {
+            top: -15px;
+            left: -10px;
+        }
+
+        .testimonial-text::after {
+            bottom: -35px;
+            right: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid var(--secondary);
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Calculadora */
+        .calculator-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.2), rgba(0, 168, 232, 0.2));
+        }
+
+        .calculator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .calculator-form {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .calculator-results {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.2);
+        }
+
+        .range-slider {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .range-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .result-highlight {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--success);
+            margin: 20px 0;
+        }
+
+        /* Sección de requisitos */
+        .requirements-section {
+            padding: 100px 0;
+        }
+
+        .requirements-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .requirements-container ul {
+            columns: 2;
+            list-style: none;
+        }
+
+        .requirements-container ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            break-inside: avoid;
+        }
+
+        .requirements-container ul li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-container {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Títulos de sección */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 0 auto 20px;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            display: block;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .animate.section-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .animate.section-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animaciones */
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .auto-hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .auto-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .requirements-container ul {
+                columns: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu > li {
+                margin: 0 10px 10px;
+            }
+            
+            .search-container {
+                margin: 15px 0 0;
+                width: 100%;
+            }
+            
+            .search-container input {
+                width: 100%;
+            }
+            
+            .auto-hero {
+                height: auto;
+                padding: 120px 0 60px;
+            }
+            
+            .auto-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .auto-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-container {
+                padding: 40px 20px;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .calculator-container {
+                flex-direction: column;
+            }
+            
+            .calculator-form,
+            .calculator-results {
+                min-width: 100%;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="C:\Users\Jenifer\Pictures\logoadna.jpg" alt="Logo ADNA" class="logo-img">
+                <a href="index.html" class="logo-text">ADNA</a>
+            </div>
+
+            <!-- Menú de navegación -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                
+                <!-- Servicios con submenú -->
+                <li>
+                    <a href="#">Servicios <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="corriente.html">Cuentas Corrientes</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-hipotecarios.html">Préstamos Hipotecarios</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                        <li><a href="tarjeta-debito.html">Tarjeta de Débito</a></li>
+                        <li><a href="pago-servicios.html">Pago de Servicios</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Sucursales (sin submenú) -->
+                <li><a href="sucursales.html">Sucursales</a></li>
+                
+                 <!-- Menú modificado - versión simplificada -->
+<li>
+    <a href="cuenta-nueva.html">Crear Cuenta</a>
+</li>
+                </li>
+                
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+
+            <!-- Buscador -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="auto-hero">
+        <div class="container auto-hero-content animate">
+            <h1>Préstamos Automotrices ADNA</h1>
+            <p>Conduce el auto de tus sueños con nuestras opciones de financiamiento flexible y tasas competitivas</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="#calculator" class="btn">Calcula tu Crédito</a>
+                <a href="#featured" class="btn btn-warning">Ver Modelos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modelos destacados -->
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Todo el head se mantiene igual hasta la sección de modelos destacados -->
+</head>
+<body>
+    <!-- Todo el header y hero section se mantienen igual -->
+
+    <!-- Modelos destacados -->
+    <section class="featured-models" id="featured">
+        <div class="container">
+            <h2 class="section-title animate">Modelos Destacados</h2>
+            <p class="section-subtitle animate delay-1">Explora nuestra amplia selección de vehículos con financiamiento preferencial</p>
+            
+            <!-- Pestañas de categorías -->
+            <div class="model-tabs animate delay-1">
+                <button class="model-tab active" data-category="new">Nuevos</button>
+                <button class="model-tab" data-category="used">Usados</button>
+                <button class="model-tab" data-category="commercial">Comerciales</button>
+            </div>
+            
+            <!-- Contenedor de modelos -->
+            <div class="models-container">
+                <!-- Vehículos nuevos -->
+                <div class="models-category active" id="new-models">
+                    <div class="models-grid">
+                        <!-- Modelo 1 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="SUV Familiar 2023">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">SUV Familiar 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 12 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 650,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 12,500/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 2 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1583&q=80" alt="Sedán Ejecutivo">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Sedán Ejecutivo 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 15 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 550,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 10,800/mes con 15% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 3 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Pickup 4x4">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Pickup 4x4 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 10 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 720,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 14,200/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 4 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hatchback Deportivo">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Hatchback Deportivo 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 18 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 480,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 9,200/mes con 15% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 5 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Minivan Familiar">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Minivan Familiar 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 7 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 14 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 680,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 13,000/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 6 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Coupé Deportivo">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Coupé Deportivo 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 4 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 10 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 850,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 16,500/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 7 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Sedán Compacto">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Sedán Compacto 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 20 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 420,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 8,000/mes con 10% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 8 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="SUV Deportivo">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">SUV Deportivo 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 11 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 780,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 15,200/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 9 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1549927681-0b673b8243ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Camioneta Premium">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Camioneta Premium 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 9 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 920,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 18,000/mes con 30% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 10 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1547038577-da80abbc4f19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1555&q=80" alt="Sedán Híbrido">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Nuevo</span>
+                                <h3 class="model-title">Sedán Híbrido 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 25 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 620,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 12,000/mes con 15% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vehículos usados -->
+                <div class="models-category" id="used-models">
+                    <div class="models-grid">
+                        <!-- Modelo 1 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Sedán Ejecutivo 2019">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Sedán Ejecutivo 2019</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 14 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 320,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 6,500/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 2 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://assets.volkswagen.com/is/image/volkswagenag/vw-cross-sport22-suvw?Zml0PWNyb3AsMSZmbXQ9cG5nJndpZD04MDAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmYzRiMA==" alt="SUV Familiar 2020">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">SUV Familiar 2020</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 11 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 380,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 7,800/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 3 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1521&q=80" alt="Pickup 4x4 2018">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Pickup 4x4 2018</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 9 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 420,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 8,600/mes con 30% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 4 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hatchback 2017">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Hatchback 2017</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 16 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 220,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 4,500/mes con 15% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 5 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1549927681-0b673b8243ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Minivan 2016">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Minivan 2016</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 7 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 12 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 280,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 5,700/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 6 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://www.cnet.com/a/img/resize/2b84f93a7e75b961cdbf3551468ed706161e60ab/hub/2019/02/16/638451e8-8a58-44b6-8fee-879453bb1998/2019-mercedes-amg-e53-coupe-ogi.jpg?auto=webp&fit=crop&height=675&width=1200" alt="Coupé 2019">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Coupé 2019</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 4 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 9 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 450,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 9,200/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 7 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Sedán Compacto 2018">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Sedán Compacto 2018</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 18 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 190,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 3,900/mes con 10% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 8 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="SUV Deportivo 2017">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">SUV Deportivo 2017</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 10 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 350,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 7,200/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 9 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1547038577-da80abbc4f19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1555&q=80" alt="Camioneta 2015">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Camioneta 2015</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 8 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 310,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 6,400/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 10 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://www.autosymoda.mx/wp-content/uploads/2018/08/Honda-Insight-2.jpg" alt="Sedán Híbrido 2018">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Seminuevo</span>
+                                <h3 class="model-title">Sedán Híbrido 2018</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 22 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 380,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 7,800/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vehículos comerciales -->
+                <div class="models-category" id="commercial-models">
+                    <div class="models-grid">
+                        <!-- Modelo 1 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Pickup Doble Cabina">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Pickup Doble Cabina 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 5 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 10 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 580,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 11,300/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 2 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Furgón de Carga">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Furgón de Carga 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 2 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 12 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 450,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 8,800/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 3 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Camión de Reparto">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Camión de Reparto 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 2 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 8 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 680,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 13,200/mes con 30% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 4 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://www.ford.mx/content/dam/Ford/website-assets/latam/mx/nameplate/transit/pasajeros/2021/overview/features/tecnologia/ford-transit-pasajeros-2021-camioneta-equipamiento-transmision-faros-alternador.jpg/jcr:content/renditions/small.jpeg" alt="Van de Pasajeros">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Van de Pasajeros 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 15 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 10 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 750,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 14,600/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 5 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://imgmedia.larepublica.pe/1200x630/larepublica/original/2023/06/16/648caba9266aee00300314bc.jpg" alt="Taxi Ejecutivo">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Taxi Ejecutivo 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 4 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 14 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Automático</span>
+                                </div>
+                                <div class="model-price">L. 520,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 10,100/mes con 20% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 6 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Camioneta de Servicio">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Camioneta de Servicio 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 2 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 11 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 420,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 8,200/mes con 25% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 7 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://img0.icarros.com/dbimg/galeriaimgmodelo/7/124751_1.jpg" alt="Minibús Escolar">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Minibús Escolar 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 20 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 8 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 850,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 16,500/mes con 30% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 8 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1480&q=80" alt="Camión Volquete">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Camión Volquete 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 2 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 6 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 920,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 18,000/mes con 35% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 9 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://media.sandhills.com/img.axd?id=8046379055&wid=4326185391&rwl=False&p=&ext=&w=350&h=220&t=&lp=&c=True&wt=False&sz=Max&rt=0&checksum=cN14OnU%2BUMYgKssKDq8F1%2BNDP15D2ZZCGaTAQxmCoLc%3D" alt="Camión Cisterna">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Camión Cisterna 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 2 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 7 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 1,100,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 21,500/mes con 40% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Modelo 10 -->
+                        <div class="model-card">
+                            <div class="model-image">
+                                <img src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Grúa Industrial">
+                            </div>
+                            <div class="model-content">
+                                <span class="model-badge">Comercial</span>
+                                <h3 class="model-title">Grúa Industrial 2023</h3>
+                                <div class="model-features">
+                                    <span class="model-feature"><i class="fas fa-users"></i> 2 Pasajeros</span>
+                                    <span class="model-feature"><i class="fas fa-gas-pump"></i> 5 km/L</span>
+                                    <span class="model-feature"><i class="fas fa-cogs"></i> Manual</span>
+                                </div>
+                                <div class="model-price">L. 1,500,000 <span>Precio de contado</span></div>
+                                <p class="model-financing">Desde L. 29,300/mes con 50% de enganche</p>
+                                <a href="#calculator" class="btn">Financiar este modelo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resto del contenido de la página se mantiene igual -->
+
+    <!-- Scripts -->
+    <script>
+        // Todo el JavaScript anterior se mantiene igual
+        
+        // Agregamos el nuevo JavaScript para las pestañas de modelos
+        document.querySelectorAll('.model-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remover clase active de todas las pestañas y categorías
+                document.querySelectorAll('.model-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.models-category').forEach(c => c.classList.remove('active'));
+                
+                // Agregar clase active a la pestaña clickeada
+                this.classList.add('active');
+                
+                // Mostrar la categoría correspondiente
+                const categoryId = this.getAttribute('data-category');
+                document.getElementById(categoryId + '-models').classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Comparador de préstamos -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title animate">Compara Nuestros Préstamos</h2>
+            <p class="section-subtitle animate delay-1">Elige la opción que mejor se adapte a tus necesidades</p>
+            
+            <table class="comparison-table animate delay-2">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Básico</th>
+                        <th>Estándar</th>
+                        <th>Premium</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="comparison-feature">Tasa de interés</td>
+                        <td class="comparison-value">10.5%</td>
+                        <td class="comparison-value">9.0%</td>
+                        <td class="comparison-value">8.5%</td>
+                    </tr>
+                    <tr>
+                        <td class="comparison-feature">Plazo máximo</td>
+                        <td class="comparison-value">48 meses</td>
+                        <td class="comparison-value">60 meses</td>
+                        <td class="comparison-value">72 meses</td>
+                    </tr>
+                    <tr>
+                        <td class="comparison-feature">Enganche mínimo</td>
+                        <td class="comparison-value">25%</td>
+                        <td class="comparison-value">20%</td>
+                        <td class="comparison-value">15%</td>
+                    </tr>
+                    <tr>
+                        <td class="comparison-feature">Seguro incluido</td>
+                        <td class="comparison-cross"><i class="fas fa-times"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="comparison-feature">Garantía extendida</td>
+                        <td class="comparison-cross"><i class="fas fa-times"></i></td>
+                        <td class="comparison-cross"><i class="fas fa-times"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="comparison-feature">Asistencia vial</td>
+                        <td class="comparison-cross"><i class="fas fa-times"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="comparison-feature">Tasa fija</td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                        <td class="comparison-check"><i class="fas fa-check"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title animate">Beneficios Exclusivos</h2>
+            <p class="section-subtitle animate delay-1">Descubre todas las ventajas de financiar tu auto con ADNA</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card animate delay-1">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Proceso Rápido</h3>
+                    <p>Aprobación en tan solo 48 horas con documentación completa. Sin largas esperas para obtener tu crédito.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-2">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Convenios con Agencias</h3>
+                    <p>Descuentos especiales y promociones exclusivas con nuestras agencias asociadas en todo el país.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-3">
+                    <i class="fas fa-lock"></i>
+                    <h3>Seguridad Garantizada</h3>
+                    <p>Seguro contra robo y daños incluido en algunos planes, con cobertura en toda Centroamérica.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-1">
+                    <i class="fas fa-sync-alt"></i>
+                    <h3>Refinanciamiento</h3>
+                    <p>¿Ya tienes un préstamo automotriz? Refináncialo con nosotros y obtén mejores condiciones.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-2">
+                    <i class="fas fa-car-side"></i>
+                    <h3>Prueba de Manejo</h3>
+                    <p>Organizamos pruebas de manejo con nuestras agencias asociadas para que elijas con confianza.</p>
+                </div>
+                
+                <div class="benefit-card animate delay-3">
+                    <i class="fas fa-headset"></i>
+                    <h3>Asesoría Personalizada</h3>
+                    <p>Expertos en autos te ayudarán a elegir el vehículo y financiamiento ideal para ti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title animate">Lo que dicen nuestros clientes</h2>
+            <p class="section-subtitle animate delay-1">Experiencias reales de personas que han financiado sus autos con nosotros</p>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-card animate delay-1">
+                    <div class="testimonial-text">
+                        <p>Gracias a ADNA pude adquirir mi primer auto nuevo. El proceso fue muy sencillo y las tasas son las mejores que encontré en el mercado. Lo recomiendo totalmente.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Juan Pérez">
+                        <div class="author-info">
+                            <h4>Juan Pérez</h4>
+                            <p>Cliente desde 2021</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate delay-2">
+                    <div class="testimonial-text">
+                        <p>Necesitaba una camioneta para mi negocio y ADNA me ofreció las mejores condiciones. El trámite fue rápido y el asesor me ayudó en todo momento.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="María Gómez">
+                        <div class="author-info">
+                            <h4>María Gómez</h4>
+                            <p>Dueña de negocio</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate delay-3">
+                    <div class="testimonial-text">
+                        <p>Después de comparar varias opciones, ADNA fue la mejor en términos de tasas y servicio al cliente. Ahora disfruto de mi auto sin preocupaciones financieras.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://img.freepik.com/vector-premium/icono-perfil-avatar-predeterminado-imagen-usuario-redes-sociales-icono-avatar-gris-silueta-perfil-blanco-ilustracion-vectorial_561158-3383.jpg" alt="Carlos Martínez">
+                        <div class="author-info">
+                            <h4>Carlos Martínez</h4>
+                            <p>Cliente Premium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <h2 class="section-title animate">Calculadora Automotriz</h2>
+            <p class="section-subtitle animate delay-1">Simula tu crédito y descubre cuánto podrías pagar mensualmente</p>
+            
+            <div class="calculator-container">
+                <div class="calculator-form animate delay-1">
+                    <h3>Ingresa tus datos</h3>
+                    
+                    <div class="form-group">
+                        <label for="vehicle-price">Precio del vehículo (L.)</label>
+                        <input type="range" id="vehicle-price-range" min="100000" max="2000000" step="10000" value="500000" class="range-slider">
+                        <div class="range-values">
+                            <span>100,000</span>
+                            <span>2,000,000</span>
+                        </div>
+                        <input type="number" id="vehicle-price" value="500000" min="100000" max="2000000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="down-payment">Enganche (L.)</label>
+                        <input type="range" id="down-payment-range" min="0" max="50" step="1" value="20" class="range-slider">
+                        <div class="range-values">
+                            <span>0%</span>
+                            <span>50%</span>
+                        </div>
+                        <input type="number" id="down-payment" value="20" min="0" max="50"> %
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loan-term-auto">Plazo del préstamo (meses)</label>
+                        <input type="range" id="loan-term-auto-range" min="12" max="84" step="1" value="48" class="range-slider">
+                        <div class="range-values">
+                            <span>12</span>
+                            <span>84</span>
+                        </div>
+                        <input type="number" id="loan-term-auto" value="48" min="12" max="84">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest-rate-auto">Tasa de interés anual (%)</label>
+                        <input type="range" id="interest-rate-auto-range" min="5" max="15" step="0.1" value="8.5" class="range-slider">
+                        <div class="range-values">
+                            <span>5%</span>
+                            <span>15%</span>
+                        </div>
+                        <input type="number" id="interest-rate-auto" value="8.5" min="5" max="15" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loan-type-auto">Tipo de vehículo</label>
+                        <select id="loan-type-auto">
+                            <option value="new">Nuevo</option>
+                            <option value="used">Usado</option>
+                            <option value="commercial">Comercial</option>
+                        </select>
+                    </div>
+                    
+                    <button id="calculate-btn-auto" class="btn">Calcular Pago Mensual</button>
+                </div>
+                
+                <div class="calculator-results animate delay-2">
+                    <h3>Resultados de tu simulación</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Monto a financiar</div>
+                        <div class="result-value" id="loan-amount-auto">L. 0.00</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Pago mensual estimado</div>
+                        <div class="result-highlight" id="monthly-payment-auto">L. 0.00</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Total a pagar</div>
+                        <div class="result-value" id="total-payment-auto">L. 0.00</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Intereses totales</div>
+                        <div class="result-value" id="total-interest-auto">L. 0.00</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Fecha estimada de pago</div>
+                        <div class="result-value" id="payoff-date-auto">--/--/----</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Recomendación</div>
+                        <div class="result-value" id="recommendation-auto">Completa los datos para ver recomendaciones</div>
+                    </div>
+                    
+                    <a href="#application" class="btn" style="margin-top: 30px;">Solicitar este Préstamo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requisitos -->
+    <section class="requirements-section" id="requirements">
+        <div class="container">
+            <h2 class="section-title animate">Requisitos para Solicitar tu Préstamo</h2>
+            <p class="section-subtitle animate delay-1">Prepara estos documentos para agilizar tu proceso de aprobación</p>
+            
+            <div class="requirements-container animate delay-2">
+                <ul>
+                    <li>Identificación oficial vigente (DNI, pasaporte)</li>
+                    <li>Comprobante de domicilio no mayor a 3 meses</li>
+                    <li>Comprobantes de ingresos (últimos 3 meses)</li>
+                    <li>Estados de cuenta bancarios (últimos 6 meses)</li>
+                    <li>Constancia de situación fiscal (si aplica)</li>
+                    <li>Historial crediticio (lo verificamos nosotros)</li>
+                    <li>Para empleados: constancia de trabajo con antigüedad</li>
+                    <li>Para independientes: declaraciones fiscales y estados financieros</li>
+                    <li>Información del vehículo a adquirir (factura, tarjeta de circulación)</li>
+                    <li>Enganche mínimo según el tipo de vehículo (10% a 25%)</li>
+                    <li>Para vehículos usados: revisión mecánica reciente</li>
+                    <li>Para vehículos comerciales: RFC y comprobante de actividad empresarial</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-container animate">
+                <div class="cta-content">
+                    <h2>¿Listo para conducir tu nuevo auto?</h2>
+                    <p>Nuestros asesores están disponibles para resolver todas tus preguntas y guiarte en el proceso de solicitud.</p>
+                    <a href="contacto.html" class="btn">Contáctanos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>ADNA Bank</h3>
+                    <p>Innovación financiera diseñada especialmente para ti. Tu éxito es nuestro compromiso.</p>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@adrianapadilla56" target="_blank"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/jenifer.256433" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/adriana_pastrana542" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@AdrianaPastrana-o2u" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/50487609277" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><a href="ahorro.html">Cuentas de Ahorro</a></li>
+                        <li><a href="prestamos-personales.html">Préstamos Personales</a></li>
+                        <li><a href="prestamos-automotrices.html">Préstamos Automotrices</a></li>
+                        <li><a href="inversiones.html">Inversiones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Soporte en Línea</a></li>
+                        <li><a href="#">Tutoriales</a></li>
+                        <li><a href="#">Descargar Apps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 504-8760-9277</li>
+                        <li><i class="fas fa-envelope"></i> contacto@adnabank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. San Francisco de la Paz</li>
+                        <li><i class="fas fa-clock"></i> Lunes a Viernes 8am - 6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ADNA Bank. Todos los derechos reservados. Diseñado con pasión para Adriana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Calculadora de préstamo automotriz
+        document.getElementById('calculate-btn-auto').addEventListener('click', function() {
+            const price = parseFloat(document.getElementById('vehicle-price').value);
+            const downPaymentPercent = parseFloat(document.getElementById('down-payment').value) / 100;
+            const downPayment = price * downPaymentPercent;
+            const loanAmount = price - downPayment;
+            const term = parseInt(document.getElementById('loan-term-auto').value);
+            const rate = parseFloat(document.getElementById('interest-rate-auto').value) / 100 / 12; // Tasa mensual
+            
+            // Validar entradas
+            if (isNaN(price) || isNaN(downPayment) || isNaN(term) || isNaN(rate) || 
+                price <= 0 || term <= 0 || rate <= 0 || downPayment < 0) {
+                alert('Por favor ingresa valores válidos');
+                return;
+            }
+            
+            // Calcular pago mensual
+            const monthlyPayment = (loanAmount * rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+            const totalPayment = monthlyPayment * term;
+            const totalInterest = totalPayment - loanAmount;
+            
+            // Calcular fecha de finalización
+            const today = new Date();
+            const payoffDate = new Date(today.setMonth(today.getMonth() + term));
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = payoffDate.toLocaleDateString('es-HN', options);
+            
+            // Mostrar resultados
+            document.getElementById('loan-amount-auto').textContent = 'L. ' + loanAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById('monthly-payment-auto').textContent = 'L. ' + monthlyPayment.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById('total-payment-auto').textContent = 'L. ' + totalPayment.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById('total-interest-auto').textContent = 'L. ' + totalInterest.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById('payoff-date-auto').textContent = formattedDate;
+            
+            // Generar recomendación
+            let recommendation = '';
+            const loanType = document.getElementById('loan-type-auto').value;
+            const incomeRatio = monthlyPayment / (price * 0.003);
+            
+            if (incomeRatio > 0.35) {
+                recommendation = 'Te recomendamos considerar un plazo más largo o aumentar tu enganche para mejorar tu capacidad de pago.';
+            } else if (loanType === 'used' && term > 60) {
+                recommendation = 'Para vehículos usados, plazos menores a 5 años suelen ser más convenientes.';
+            } else if (loanType === 'new' && term < 36) {
+                recommendation = 'Para vehículos nuevos, podrías considerar un plazo más largo para pagos más cómodos.';
+            } else {
+                recommendation = '¡Excelente! Esta opción se ajusta bien a tu perfil. Un asesor se pondrá en contacto para continuar el proceso.';
+            }
+            
+            document.getElementById('recommendation-auto').textContent = recommendation;
+        });
+        
+        // Sincronizar sliders con inputs numéricos
+        document.getElementById('vehicle-price-range').addEventListener('input', function() {
+            document.getElementById('vehicle-price').value = this.value;
+        });
+        
+        document.getElementById('vehicle-price').addEventListener('input', function() {
+            document.getElementById('vehicle-price-range').value = this.value;
+        });
+        
+        document.getElementById('down-payment-range').addEventListener('input', function() {
+            document.getElementById('down-payment').value = this.value;
+        });
+        
+        document.getElementById('down-payment').addEventListener('input', function() {
+            document.getElementById('down-payment-range').value = this.value;
+        });
+        
+        document.getElementById('loan-term-auto-range').addEventListener('input', function() {
+            document.getElementById('loan-term-auto').value = this.value;
+        });
+        
+        document.getElementById('loan-term-auto').addEventListener('input', function() {
+            document.getElementById('loan-term-auto-range').value = this.value;
+        });
+        
+        document.getElementById('interest-rate-auto-range').addEventListener('input', function() {
+            document.getElementById('interest-rate-auto').value = this.value;
+        });
+        
+        document.getElementById('interest-rate-auto').addEventListener('input', function() {
+            document.getElementById('interest-rate-auto-range').value = this.value;
+        });
+        
+        // Pestañas de financiamiento
+        document.querySelectorAll('.financing-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remover clase active de todas las pestañas y contenidos
+                document.querySelectorAll('.financing-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.financing-content').forEach(c => c.classList.remove('active'));
+                
+                // Agregar clase active a la pestaña clickeada
+                this.classList.add('active');
+                
+                // Mostrar el contenido correspondiente
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId + '-content').classList.add('active');
+            });
+        });
+        
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animación al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate');
+            
+            function checkAnimation() {
+                animateElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.classList.add('show');
+                    }
+                });
+            }
+            
+            // Ejecutar al cargar y al hacer scroll
+            checkAnimation();
+            window.addEventListener('scroll', checkAnimation);
+        });
+        
+        // Buscador
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            // Primero busca en la página actual
+            const pageContent = document.body.textContent.toLowerCase();
+            if (pageContent.includes(searchTerm)) {
+                // Resaltar el texto encontrado
+                const regex = new RegExp(searchTerm, 'gi');
+                document.body.innerHTML = document.body.innerHTML.replace(regex, match => 
+                    `<span style="background-color: yellow; color: black;">${match}</span>`
+                );
+                
+                // Desplazarse al primer resultado
+                const firstMatch = document.querySelector('span[style="background-color: yellow; color: black;"]');
+                if (firstMatch) {
+                    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } else {
+                // Si no encuentra en la página, buscar en internet
+                const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerm + ' site:adnabank.com')}`;
+                window.open(searchUrl, '_blank');
+            }
+        });
+
+        // Permitir búsqueda al presionar Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchButton').click();
+            }
+        });
+    </script>
+</body>
+</html>
